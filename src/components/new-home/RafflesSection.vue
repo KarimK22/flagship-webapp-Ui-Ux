@@ -1,29 +1,30 @@
 <template>
-  <section class="py-20">
-    <!-- Header -->
-    <div class="flex items-center justify-between mb-8 px-6 md:px-16 lg:px-24">
-      <div>
-        <h2 class="text-3xl md:text-4xl font-bold text-lavender mb-1">
+  <section class="py-10">
+    <div class="container">
+      <!-- Header — same as WheelsOverview -->
+      <div class="flex items-center justify-between mb-6">
+        <h1 class="text-lavender text-[40px] leading-10 tracking-[-1.6px]">
           Live Raffles
-        </h2>
-        <p class="text-purple-gray text-base">
-          Enter for a chance to win — new prizes every week
-        </p>
+        </h1>
+        <router-link
+          to="/rewards"
+          class="inline-flex h-10 items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--color-dark3)_80%,transparent)] bg-[color-mix(in_srgb,var(--color-dark3)_70%,transparent)] px-4 text-sm font-semibold text-[color-mix(in_srgb,var(--color-lavender)_80%,transparent)] transition-[border-color,color] duration-200 hover:border-[color-mix(in_srgb,var(--color-lavender)_60%,transparent)] hover:text-lavender"
+        >
+          View All
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </router-link>
       </div>
-      <router-link
-        to="/rewards"
-        class="hidden sm:flex items-center gap-2 text-sm text-lavender font-semibold hover:text-gold transition-colors"
-      >
-        View All
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-          <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </router-link>
+
+      <p class="text-lavender/70 text-base mb-8">
+        Enter for a chance to win — new prizes every week
+      </p>
     </div>
 
-    <!-- Raffle Cards — horizontal scroll on mobile, grid on desktop -->
-    <div class="px-6 md:px-16 lg:px-24">
-      <div class="flex gap-5 overflow-x-auto pb-4 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-4 md:overflow-visible scrollbar-hide">
+    <!-- Raffle Cards — horizontal scroll, same card dimensions as rewards RaffleCard -->
+    <div class="container">
+      <div class="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
         <RaffleCard
           v-for="raffle in raffles"
           :key="raffle.id"

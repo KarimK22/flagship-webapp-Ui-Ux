@@ -1,57 +1,50 @@
 <template>
-  <section class="px-6 md:px-16 lg:px-24 py-20">
-    <div class="max-w-5xl mx-auto">
+  <section class="py-10">
+    <div class="container">
       <!-- Header -->
-      <h2 class="text-3xl md:text-4xl font-bold text-lavender text-center mb-4">
+      <h1 class="text-lavender text-[40px] leading-10 tracking-[-1.6px] mb-4">
         Real People. Real Prizes.
-      </h2>
-      <p class="text-purple-gray text-center text-lg mb-14 max-w-xl mx-auto">
+      </h1>
+      <p class="text-lavender/70 text-base mb-8">
         Join thousands of winners already earning real rewards
       </p>
 
-      <!-- Winner cards -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Winner cards — same card pattern as WheelsOverview buttons -->
+      <div class="space-y-4">
         <div
           v-for="winner in winners"
           :key="winner.name"
-          class="bg-[rgba(14,14,26,0.8)] border border-[#262638] rounded-2xl p-6 hover:border-[#3a3a5e] transition-colors"
+          class="flex w-full items-center gap-4 rounded-[18px] border border-[color-mix(in_srgb,var(--color-purple-gray)_25%,transparent)] bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_srgb,var(--color-purple-gray)_35%,transparent)_0%,color-mix(in_srgb,var(--color-dark2)_90%,transparent)_55%,color-mix(in_srgb,var(--color-dark1)_90%,transparent)_100%)] px-8 py-6 text-left text-inherit shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-purple-gray)_15%,transparent)]"
         >
-          <!-- User info -->
-          <div class="flex items-center gap-3 mb-4">
-            <div
-              class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold"
-              :style="{ background: `linear-gradient(135deg, ${winner.color}44, ${winner.color}88)`, color: winner.color }"
-            >
-              {{ winner.initials }}
-            </div>
-            <div>
-              <p class="text-sm font-semibold text-lavender">{{ winner.name }}</p>
-              <p
-                class="text-xs font-semibold mt-0.5"
+          <!-- Avatar — sosiska badge style -->
+          <span
+            class="inline-flex bg-sosiska/[88%] backdrop-blur-[2px] px-0 rounded-full h-10 w-10 text-lg leading-8 items-center justify-center flex-shrink-0"
+          >
+            <span class="font-normal">{{ winner.initials }}</span>
+          </span>
+          <div class="flex-1 min-w-0">
+            <div class="text-xl font-medium text-lavender">
+              {{ winner.name }}
+              <span
+                class="ml-2 text-sm font-semibold"
                 :style="{ color: winner.color }"
               >
                 {{ winner.tier }} Tier
-              </p>
+              </span>
             </div>
+            <div class="mt-1 text-lavender/70 text-base">
+              Won <span class="text-lavender font-medium">{{ winner.prize }}</span>
+              <span class="text-purple-gray"> · {{ winner.value }}</span>
+            </div>
+            <p class="text-purple-gray text-sm mt-2 italic">
+              "{{ winner.quote }}"
+            </p>
           </div>
-
-          <!-- Prize won -->
-          <div
-            class="bg-[#1a1a3e] border border-[#262638] rounded-xl p-4 mb-4"
-          >
-            <p class="text-lg font-bold text-lavender">{{ winner.prize }}</p>
-            <p class="text-sm text-gold font-semibold">{{ winner.value }}</p>
-          </div>
-
-          <!-- Testimonial -->
-          <p class="text-sm text-purple-gray leading-relaxed italic">
-            "{{ winner.quote }}"
-          </p>
         </div>
       </div>
 
-      <!-- Live activity feed -->
-      <div class="mt-12 bg-[rgba(14,14,26,0.8)] border border-[#262638] rounded-2xl p-6">
+      <!-- Live wins feed — same card style -->
+      <div class="mt-8 rounded-[18px] border border-[color-mix(in_srgb,var(--color-purple-gray)_25%,transparent)] bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_srgb,var(--color-purple-gray)_35%,transparent)_0%,color-mix(in_srgb,var(--color-dark2)_90%,transparent)_55%,color-mix(in_srgb,var(--color-dark1)_90%,transparent)_100%)] px-8 py-6 shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-purple-gray)_15%,transparent)]">
         <div class="flex items-center gap-2 mb-4">
           <div class="w-2 h-2 rounded-full bg-green1 animate-pulse" />
           <span class="text-sm font-semibold text-lavender">Live Wins</span>
@@ -60,15 +53,15 @@
           <div
             v-for="(win, i) in recentWins"
             :key="i"
-            class="flex items-center justify-between py-2 border-b border-[#1a1a3e] last:border-0"
+            class="flex items-center justify-between py-2 border-b border-[color-mix(in_srgb,var(--color-purple-gray)_15%,transparent)] last:border-0"
           >
             <div class="flex items-center gap-3">
-              <div
-                class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold"
-                :style="{ background: `linear-gradient(135deg, ${win.color}33, ${win.color}66)`, color: win.color }"
+              <!-- Badge — sosiska style -->
+              <span
+                class="inline-flex bg-sosiska/[88%] backdrop-blur-[2px] rounded-full h-8 w-8 text-sm items-center justify-center flex-shrink-0"
               >
                 {{ win.user.charAt(0).toUpperCase() }}
-              </div>
+              </span>
               <div>
                 <span class="text-sm font-semibold text-lavender">{{ win.user }}</span>
                 <span class="text-sm text-purple-gray"> won </span>
@@ -91,7 +84,7 @@ const winners = [
     tier: 'Gold',
     prize: 'Rolex Submariner',
     value: '$20,000',
-    color: '#FFBC70',
+    color: 'var(--color-tier-gold)',
     quote: 'I staked for the APY and ended up winning a Rolex. Absolutely unreal experience!',
   },
   {
@@ -100,7 +93,7 @@ const winners = [
     tier: 'Silver',
     prize: 'iPhone 16 Pro',
     value: '$1,199',
-    color: '#8A9AC2',
+    color: 'var(--color-tier-silver)',
     quote: 'Won on my third week of staking. The daily spins make it so exciting.',
   },
   {
@@ -109,7 +102,7 @@ const winners = [
     tier: 'Diamond',
     prize: 'Custom Gaming PC',
     value: '$3,500',
-    color: '#F1E6FA',
+    color: 'var(--color-tier-diamond)',
     quote: 'Diamond tier multipliers are insane. Already won multiple prizes this month.',
   },
 ]

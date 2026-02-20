@@ -1,23 +1,18 @@
 <template>
-  <section class="relative px-6 md:px-16 lg:px-24 py-20 overflow-hidden">
-    <!-- Background glow -->
-    <div class="absolute inset-0 pointer-events-none">
-      <div
-        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(51,51,255,0.08)_0%,transparent_70%)]"
-      />
-    </div>
+  <section class="py-10">
+    <div class="container">
+      <!-- Section header — same as WheelsOverview -->
+      <h1 class="text-lavender text-[40px] leading-10 tracking-[-1.6px] mb-4">
+        Spin & Win
+      </h1>
+      <p class="text-lavender/70 text-base mb-8">
+        Every stake earns you daily wheel spins. Every spin wins a prize.
+      </p>
 
-    <div class="relative max-w-5xl mx-auto">
-      <div class="flex flex-col lg:flex-row items-center gap-12">
-        <!-- Left: Wheel -->
+      <div class="flex flex-col md:flex-row items-center gap-8">
+        <!-- Wheel -->
         <div class="flex-shrink-0">
-          <div class="relative w-[300px] h-[300px] md:w-[380px] md:h-[380px]">
-            <!-- Outer glow ring -->
-            <div
-              class="absolute -inset-4 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(201,92,255,0.12)_0%,transparent_60%)]"
-            />
-
-            <!-- Wheel -->
+          <div class="relative w-[280px] h-[280px] md:w-[320px] md:h-[320px]">
             <svg
               viewBox="0 0 400 400"
               class="w-full h-full"
@@ -38,17 +33,15 @@
                 </linearGradient>
               </defs>
 
-              <!-- Outer ring -->
               <circle
                 cx="200"
                 cy="200"
                 r="195"
                 fill="none"
-                stroke="#3a3a6e"
+                stroke="var(--color-dark3)"
                 stroke-width="3"
               />
 
-              <!-- Segments -->
               <g
                 v-for="(prize, i) in prizes"
                 :key="i"
@@ -56,88 +49,76 @@
                 <path
                   :d="getSectionPath(i, prizes.length, 190)"
                   :fill="`url(#seg-${i % segmentColors.length})`"
-                  stroke="#4a4a7e"
+                  stroke="var(--color-dark3)"
                   stroke-width="1.5"
                 />
                 <text
                   :transform="getTextTransform(i, prizes.length, 190)"
-                  fill="#ffffff"
+                  fill="var(--color-lavender)"
                   font-size="14"
-                  font-weight="700"
+                  font-weight="500"
                   text-anchor="middle"
-                  style="text-shadow: 0 1px 3px rgba(0,0,0,0.5)"
                 >
                   {{ prize }}
                 </text>
               </g>
 
-              <!-- Center -->
               <circle
                 cx="200"
                 cy="200"
                 r="45"
-                fill="#0C0C14"
-                stroke="#5858F5"
+                fill="var(--color-dark1)"
+                stroke="var(--color-dark3)"
                 stroke-width="3"
               />
               <text
                 x="200"
                 y="205"
-                fill="#C95CFF"
+                fill="var(--color-lavender)"
                 font-size="15"
-                font-weight="bold"
+                font-weight="600"
                 text-anchor="middle"
               >
                 LINGO
               </text>
             </svg>
 
-            <!-- Pointer — larger and more prominent -->
+            <!-- Pointer -->
             <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1 z-10">
-              <div class="relative">
-                <div
-                  class="w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-t-[26px] border-t-[#FF7847] drop-shadow-[0_0_8px_rgba(255,120,71,0.6)]"
-                />
-              </div>
+              <div
+                class="w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-t-[26px] border-t-orange1"
+              />
             </div>
           </div>
         </div>
 
-        <!-- Right: Info + CTA -->
-        <div class="flex-1 text-center lg:text-left">
-          <h2 class="text-3xl md:text-4xl font-bold text-lavender mb-4">
-            Spin & Win<br>Guaranteed!
-          </h2>
-          <p class="text-purple-gray text-lg mb-6 max-w-md mx-auto lg:mx-0">
-            Every stake earns you daily wheel spins. Every spin wins a prize — no
-            empty slots. From Powermiles to premium rewards.
-          </p>
-
-          <!-- What you can win -->
-          <div class="flex flex-wrap gap-3 mb-8 justify-center lg:justify-start">
+        <!-- Info + CTA -->
+        <div class="flex-1">
+          <!-- Reward type pills — same badges as RaffleCardContent -->
+          <div class="flex flex-wrap gap-2 mb-6">
             <span
               v-for="reward in rewardTypes"
               :key="reward"
-              class="bg-[#1a1a3e] border border-[#262638] rounded-full px-4 py-2 text-sm text-lavender font-medium"
+              class="bg-purple-gray text-lavender text-sm leading-6 font-semibold rounded-[80px] px-2 whitespace-nowrap"
             >
               {{ reward }}
             </span>
           </div>
 
-          <!-- Spin CTA -->
-          <div class="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+          <!-- CTA row -->
+          <div class="flex items-center gap-3">
             <GlowButton
-              :color="EButtonColor.ORANGE"
+              :color="EButtonColor.BLUE"
               :disabled="isSpinning"
-              class="!h-11 px-8"
+              class="w-[158px]"
               @click="handleSpin"
             >
-              <span class="text-base font-bold">{{ isSpinning ? 'Spinning...' : 'Spin Now!' }}</span>
+              <span class="tracking-[-0.42px]">{{ isSpinning ? 'Spinning...' : 'Spin Now!' }}</span>
             </GlowButton>
-            <div class="flex items-center gap-2 bg-[rgba(14,14,26,0.8)] border border-[#262638] rounded-full px-4 py-2">
-              <span class="text-3xl font-bold text-lavender">8</span>
-              <span class="text-sm text-purple-gray">Spins<br>Ready</span>
-            </div>
+            <!-- Spins counter — same style as APYDetails badge -->
+            <span class="text-sm text-purple-gray leading-3 text-center font-semibold h-10 flex items-center justify-center bg-dark3 rounded-full px-4">
+              8 Spins Ready
+            </span>
           </div>
         </div>
       </div>
@@ -154,12 +135,12 @@ const prizes = ['$25 LINGO', 'Powermiles', '$50 USDC', 'Raffle Entry', '$25 LING
 const rewardTypes = ['USDC', 'Powermiles', 'Raffle Entries', 'LINGO Tokens', 'Premium Prizes']
 
 const segmentColors = [
-  { from: '#2a1540', to: '#1a0e2e' },  // deep purple
-  { from: '#1a2a4a', to: '#0e1a3a' },  // deep blue
-  { from: '#2a2a1e', to: '#1a1a0e' },  // deep amber
-  { from: '#1a3a2a', to: '#0e2a1a' },  // deep teal
-  { from: '#3a1a2a', to: '#2a0e1a' },  // deep rose
-  { from: '#1a1a4a', to: '#0e0e3a' },  // deep indigo
+  { from: '#2a1540', to: '#1a0e2e' },
+  { from: '#1a2a4a', to: '#0e1a3a' },
+  { from: '#2a2a1e', to: '#1a1a0e' },
+  { from: '#1a3a2a', to: '#0e2a1a' },
+  { from: '#3a1a2a', to: '#2a0e1a' },
+  { from: '#1a1a4a', to: '#0e0e3a' },
 ]
 
 const wheelRotation = ref(0)

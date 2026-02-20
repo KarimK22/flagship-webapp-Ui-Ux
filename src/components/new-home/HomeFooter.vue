@@ -1,35 +1,35 @@
 <script setup lang="ts">
 import GlowButton from '@/components/ui/button/GlowButton.vue'
+import GlowText from '@/components/glow-text/GlowText.vue'
 import { EButtonColor } from '@/types/shared/button'
 </script>
 
 <template>
-  <footer class="mt-8 px-6 md:px-16 lg:px-24 py-12 border-t border-[#1a1a3e]">
-    <div class="max-w-5xl mx-auto">
-      <!-- Top: CTA banner -->
+  <footer class="mt-8 py-12 border-t border-[color-mix(in_srgb,var(--color-purple-gray)_15%,transparent)]">
+    <div class="container">
+      <!-- CTA banner — same card pattern as WheelsOverview -->
       <div
-        class="relative bg-[rgba(14,14,26,0.8)] border border-[#262638] rounded-2xl p-8 md:p-12 mb-12 overflow-hidden text-center"
+        class="rounded-[18px] border border-[color-mix(in_srgb,var(--color-purple-gray)_25%,transparent)] bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_srgb,var(--color-purple-gray)_35%,transparent)_0%,color-mix(in_srgb,var(--color-dark2)_90%,transparent)_55%,color-mix(in_srgb,var(--color-dark1)_90%,transparent)_100%)] px-8 py-10 mb-12 text-center shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-purple-gray)_15%,transparent)]"
       >
-        <div
-          class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,120,71,0.06)_0%,transparent_60%)] pointer-events-none"
+        <GlowText
+          class="text-[32px] leading-8 tracking-[-1.28px] max-w-[400px] mx-auto !font-normal mb-4"
+          text="Ready to Start Winning?"
+          variant="orange"
         />
-        <h2 class="relative text-2xl md:text-3xl font-bold text-lavender mb-3">
-          Ready to Start Winning?
-        </h2>
-        <p class="relative text-purple-gray mb-6 max-w-md mx-auto">
+        <p class="text-purple-gray mb-6 max-w-md mx-auto text-base -tracking-[0.6px]">
           Join 15,950+ stakers already earning daily rewards and winning real prizes.
         </p>
         <GlowButton
-          :color="EButtonColor.ORANGE"
-          class="relative !h-12 px-10"
+          :color="EButtonColor.BLUE"
+          class="w-[200px]"
         >
-          <span class="text-base font-bold">Start Staking</span>
+          <span class="tracking-[-0.42px]">Start Staking</span>
         </GlowButton>
       </div>
 
       <!-- Bottom: Links -->
       <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-        <div class="text-lavender font-bold text-xl tracking-widest">
+        <div class="text-lavender font-medium text-xl tracking-[-0.8px]">
           LINGO
         </div>
 
