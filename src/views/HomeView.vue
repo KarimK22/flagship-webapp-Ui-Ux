@@ -9,28 +9,83 @@
       @learn-more="scrollToHowItWorks"
     />
 
-    <!-- Divider -->
-    <div class="w-full h-px bg-gradient-to-r from-transparent via-[#262638] to-transparent" />
+    <!-- Glow separator (purple/blue) -->
+    <div class="relative w-full h-[200px] -my-16 pointer-events-none overflow-hidden">
+      <div class="absolute top-1/2 left-1/4 -translate-y-1/2 w-[400px] h-[200px] rounded-full bg-[#C95CFF] opacity-[0.12] blur-[140px]" />
+      <div class="absolute top-1/2 left-1/2 -translate-y-1/2 w-[400px] h-[200px] rounded-full bg-[#5858F5] opacity-[0.12] blur-[140px]" />
+    </div>
 
     <!-- How It Works: 3-step explainer -->
     <div ref="howItWorksRef">
       <HowItWorks />
     </div>
 
-    <!-- Divider -->
-    <div class="w-full h-px bg-gradient-to-r from-transparent via-[#262638] to-transparent" />
+    <!-- Glow separator (blue/cyan) -->
+    <div class="relative w-full h-[200px] -my-16 pointer-events-none overflow-hidden">
+      <div class="absolute top-1/2 right-1/4 -translate-y-1/2 w-[400px] h-[200px] rounded-full bg-[#5858F5] opacity-[0.12] blur-[140px]" />
+      <div class="absolute top-1/2 right-1/3 -translate-y-1/2 w-[400px] h-[200px] rounded-full bg-[#00C8FF] opacity-[0.10] blur-[140px]" />
+    </div>
 
-    <!-- Spin Wheel: With clear mechanic explanation -->
+    <!-- Spin Wheel: Interactive wheel with explanation -->
     <SpinWheelSection />
 
     <!-- Divider -->
     <div class="w-full h-px bg-gradient-to-r from-transparent via-[#262638] to-transparent" />
 
-    <!-- Live Raffles: Cards with countdown + enter CTA -->
+    <!-- Staking Card: APY display with neon glow gauge -->
+    <section class="px-6 md:px-16 lg:px-24 py-10">
+      <div class="max-w-5xl mx-auto">
+        <StakingCard
+          :apy="12"
+          tier="Gold"
+          :staked-amount="4850"
+        />
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="w-full h-px bg-gradient-to-r from-transparent via-[#262638] to-transparent" />
+
+    <!-- Live Raffles: Cards with enter CTA -->
     <RafflesSection />
 
     <!-- Divider -->
     <div class="w-full h-px bg-gradient-to-r from-transparent via-[#262638] to-transparent" />
+
+    <!-- Live Wins + Trading Boosts: Side by side -->
+    <section class="px-6 md:px-16 lg:px-24 py-10">
+      <div class="max-w-5xl mx-auto flex flex-col md:flex-row gap-6">
+        <!-- Live Wins -->
+        <div class="flex-1 bg-[rgba(14,14,26,0.8)] border border-[#262638] rounded-2xl p-6 backdrop-blur-sm">
+          <LiveWins :wins="liveWins" />
+        </div>
+        <!-- Trading Boosts -->
+        <div class="md:w-[340px]">
+          <TradingBoosts :boosts="tradingBoosts" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="w-full h-px bg-gradient-to-r from-transparent via-[#262638] to-transparent" />
+
+    <!-- Dream Reward: Featured reward with progress ring -->
+    <DreamRewardCard
+      title="Custom Gaming PC"
+      :value="3500"
+      :score="2840"
+      :max-score="5000"
+      :rank="42"
+      :total-participants="1250"
+      :days-left="4"
+      :hours-left="12"
+    />
+
+    <!-- Glow separator -->
+    <div class="relative w-full h-[200px] -my-16 pointer-events-none overflow-hidden">
+      <div class="absolute top-1/2 left-1/3 -translate-y-1/2 w-[400px] h-[200px] rounded-full bg-[#C95CFF] opacity-[0.10] blur-[140px]" />
+      <div class="absolute top-1/2 right-1/3 -translate-y-1/2 w-[400px] h-[200px] rounded-full bg-[#FF7847] opacity-[0.08] blur-[140px]" />
+    </div>
 
     <!-- Staking Tiers: Visual tier comparison -->
     <StakingTiers />
@@ -53,7 +108,11 @@ import HeroBackground from '@/components/textures/HeroBackground.vue'
 import HeroSection from '@/components/new-home/HeroSection.vue'
 import HowItWorks from '@/components/new-home/HowItWorks.vue'
 import SpinWheelSection from '@/components/new-home/SpinWheelSection.vue'
+import StakingCard from '@/components/new-home/StakingCard.vue'
 import RafflesSection from '@/components/new-home/RafflesSection.vue'
+import LiveWins from '@/components/new-home/LiveWins.vue'
+import TradingBoosts from '@/components/new-home/TradingBoosts.vue'
+import DreamRewardCard from '@/components/new-home/DreamRewardCard.vue'
 import StakingTiers from '@/components/new-home/StakingTiers.vue'
 import SocialProof from '@/components/new-home/SocialProof.vue'
 import HomeFooter from '@/components/new-home/HomeFooter.vue'
@@ -68,4 +127,18 @@ function handleStake() {
 function scrollToHowItWorks() {
   howItWorksRef.value?.scrollIntoView({ behavior: 'smooth' })
 }
+
+const liveWins = [
+  { prize: 'AirPods Pro', user: 'alex_m', time: '2m ago', color: '#C95CFF' },
+  { prize: '$50 USDC', user: 'crypto_k', time: '8m ago', color: '#5EB851' },
+  { prize: '250 Powermiles', user: 'whale_3', time: '12m ago', color: '#FF7847' },
+  { prize: 'Raffle Entry', user: 'luna_22', time: '15m ago', color: '#5858F5' },
+  { prize: '$25 LINGO', user: 'staker_99', time: '18m ago', color: '#FFBC70' },
+]
+
+const tradingBoosts = [
+  { value: '2x', label: 'Spin Multiplier', active: true },
+  { value: '3x', label: 'Raffle Entries', active: true },
+  { value: '1.5x', label: 'Powermiles Boost', active: false },
+]
 </script>

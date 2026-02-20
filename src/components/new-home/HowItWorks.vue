@@ -9,129 +9,113 @@
         Three simple steps to start winning real prizes
       </p>
 
-      <!-- Steps -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6">
-        <!-- Step 1: Stake — Coin stack icon -->
-        <div class="relative flex flex-col items-center text-center group">
+      <!-- Steps — rich glassmorphic cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div
+          v-for="(step, i) in steps"
+          :key="i"
+          class="relative group bg-[rgba(14,14,26,0.8)] border border-[#262638] rounded-2xl p-6 md:p-8 backdrop-blur-sm overflow-hidden hover:border-[#3a3a5e] transition-all duration-300"
+        >
+          <!-- Background glow per card -->
           <div
-            class="w-20 h-20 rounded-2xl bg-[rgba(14,14,26,0.8)] border border-[#262638] flex items-center justify-center mb-6 group-hover:border-[#FF7847]/40 transition-colors"
-          >
-            <svg
-              width="36"
-              height="36"
-              viewBox="0 0 36 36"
-              fill="none"
+            class="absolute pointer-events-none"
+            :class="step.glowClass"
+          />
+
+          <!-- Step number badge -->
+          <div class="relative flex items-center gap-3 mb-5">
+            <div
+              class="w-10 h-10 rounded-full flex items-center justify-center text-base font-bold"
+              :class="step.badgeClass"
             >
-              <ellipse cx="18" cy="26" rx="11" ry="4" stroke="#FF7847" stroke-width="2" fill="none" />
-              <ellipse cx="18" cy="20" rx="11" ry="4" stroke="#FF7847" stroke-width="2" fill="none" />
-              <ellipse cx="18" cy="14" rx="11" ry="4" stroke="#FF7847" stroke-width="2" fill="#FF7847" opacity="0.15" />
-              <line x1="7" y1="14" x2="7" y2="26" stroke="#FF7847" stroke-width="2" />
-              <line x1="29" y1="14" x2="29" y2="26" stroke="#FF7847" stroke-width="2" />
-            </svg>
+              {{ i + 1 }}
+            </div>
+            <span class="text-xs font-bold uppercase tracking-widest" :class="step.accentClass">
+              {{ step.label }}
+            </span>
           </div>
-          <span class="text-xs font-bold text-[#FF7847] uppercase tracking-widest mb-2">Step 1</span>
-          <h3 class="text-xl font-bold text-lavender mb-2">Stake LINGO</h3>
-          <p class="text-purple-gray text-sm leading-relaxed max-w-[260px]">
-            Stake as little as $500 worth of LINGO tokens. Choose your tier for bigger multipliers.
+
+          <!-- Icon area with glow background -->
+          <div class="relative w-full h-[120px] flex items-center justify-center mb-5 rounded-xl overflow-hidden">
+            <div class="absolute inset-0" :class="step.iconBgClass" />
+            <div class="relative z-10" v-html="step.icon" />
+          </div>
+
+          <!-- Title & description -->
+          <h3 class="text-xl font-bold text-lavender mb-2">{{ step.title }}</h3>
+          <p class="text-purple-gray text-sm leading-relaxed">
+            {{ step.description }}
           </p>
 
-          <!-- Connector arrow (hidden on mobile) -->
-          <div class="hidden md:block absolute top-10 -right-3 translate-x-1/2">
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-            >
-              <path
-                d="M5 12H19M19 12L13 6M19 12L13 18"
-                stroke="#262638"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </div>
-        </div>
-
-        <!-- Step 2: Earn — Circular arrows/refresh icon -->
-        <div class="relative flex flex-col items-center text-center group">
+          <!-- Connector arrow (hidden on mobile, last card) -->
           <div
-            class="w-20 h-20 rounded-2xl bg-[rgba(14,14,26,0.8)] border border-[#262638] flex items-center justify-center mb-6 group-hover:border-[#FF7847]/40 transition-colors"
+            v-if="i < steps.length - 1"
+            class="hidden md:flex absolute top-1/2 -right-3 translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[rgba(14,14,26,0.9)] border border-[#262638] items-center justify-center z-20"
           >
-            <svg
-              width="36"
-              height="36"
-              viewBox="0 0 36 36"
-              fill="none"
-            >
-              <path
-                d="M28 14A11 11 0 0 0 8.5 12.5"
-                stroke="#FF7847"
-                stroke-width="2"
-                stroke-linecap="round"
-              />
-              <path
-                d="M8 22A11 11 0 0 0 27.5 23.5"
-                stroke="#FF7847"
-                stroke-width="2"
-                stroke-linecap="round"
-              />
-              <polyline points="28,8 28,14 22,14" stroke="#FF7847" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-              <polyline points="8,28 8,22 14,22" stroke="#FF7847" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-              <circle cx="18" cy="18" r="4" fill="#FF7847" opacity="0.15" />
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="#FF7847" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
-          <span class="text-xs font-bold text-[#FF7847] uppercase tracking-widest mb-2">Step 2</span>
-          <h3 class="text-xl font-bold text-lavender mb-2">Earn Spins & Entries</h3>
-          <p class="text-purple-gray text-sm leading-relaxed max-w-[260px]">
-            Get daily wheel spins and raffle entries automatically. Higher tiers earn more entries.
-          </p>
-
-          <!-- Connector arrow -->
-          <div class="hidden md:block absolute top-10 -right-3 translate-x-1/2">
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-            >
-              <path
-                d="M5 12H19M19 12L13 6M19 12L13 18"
-                stroke="#262638"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </div>
-        </div>
-
-        <!-- Step 3: Win — Trophy icon -->
-        <div class="flex flex-col items-center text-center group">
-          <div
-            class="w-20 h-20 rounded-2xl bg-[rgba(14,14,26,0.8)] border border-[#262638] flex items-center justify-center mb-6 group-hover:border-[#FF7847]/40 transition-colors"
-          >
-            <svg
-              width="36"
-              height="36"
-              viewBox="0 0 36 36"
-              fill="none"
-            >
-              <path d="M12 8H24V18C24 21.3 21.3 24 18 24C14.7 24 12 21.3 12 18V8Z" stroke="#FF7847" stroke-width="2" fill="#FF7847" opacity="0.15" />
-              <path d="M12 12H8C8 12 7 12 7 14C7 16 8 17 10 17H12" stroke="#FF7847" stroke-width="2" stroke-linecap="round" fill="none" />
-              <path d="M24 12H28C28 12 29 12 29 14C29 16 28 17 26 17H24" stroke="#FF7847" stroke-width="2" stroke-linecap="round" fill="none" />
-              <line x1="18" y1="24" x2="18" y2="28" stroke="#FF7847" stroke-width="2" stroke-linecap="round" />
-              <line x1="14" y1="28" x2="22" y2="28" stroke="#FF7847" stroke-width="2" stroke-linecap="round" />
-            </svg>
-          </div>
-          <span class="text-xs font-bold text-[#FF7847] uppercase tracking-widest mb-2">Step 3</span>
-          <h3 class="text-xl font-bold text-lavender mb-2">Win Real Prizes</h3>
-          <p class="text-purple-gray text-sm leading-relaxed max-w-[260px]">
-            Win iPhones, Rolexes, gaming PCs, and more. Prizes ship worldwide to your door.
-          </p>
         </div>
       </div>
     </div>
   </section>
 </template>
+
+<script setup lang="ts">
+const steps = [
+  {
+    label: 'Stake',
+    title: 'Stake LINGO',
+    description: 'Stake as little as $500 worth of LINGO tokens. Choose your tier for bigger multipliers and more rewards.',
+    badgeClass: 'bg-[#FF7847]/15 text-[#FF7847] border border-[#FF7847]/20',
+    accentClass: 'text-[#FF7847]',
+    glowClass: 'top-0 right-0 w-[200px] h-[200px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,120,71,0.08)_0%,transparent_70%)]',
+    iconBgClass: 'bg-[radial-gradient(ellipse_at_center,rgba(255,120,71,0.1)_0%,rgba(14,14,26,0.4)_70%)]',
+    icon: `<svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+      <ellipse cx="28" cy="40" rx="16" ry="5.5" stroke="#FF7847" stroke-width="2.5" fill="none" />
+      <ellipse cx="28" cy="31" rx="16" ry="5.5" stroke="#FF7847" stroke-width="2.5" fill="none" />
+      <ellipse cx="28" cy="22" rx="16" ry="5.5" stroke="#FF7847" stroke-width="2.5" fill="#FF7847" opacity="0.2" />
+      <line x1="12" y1="22" x2="12" y2="40" stroke="#FF7847" stroke-width="2.5" />
+      <line x1="44" y1="22" x2="44" y2="40" stroke="#FF7847" stroke-width="2.5" />
+      <circle cx="28" cy="14" r="6" fill="#FF7847" opacity="0.15" stroke="#FF7847" stroke-width="1.5" />
+      <text x="28" y="17" fill="#FF7847" font-size="8" font-weight="bold" text-anchor="middle">$</text>
+    </svg>`,
+  },
+  {
+    label: 'Spin',
+    title: 'Earn Spins & Entries',
+    description: 'Get daily wheel spins and raffle entries automatically. Higher tiers earn more entries and bigger prizes.',
+    badgeClass: 'bg-[#C95CFF]/15 text-[#C95CFF] border border-[#C95CFF]/20',
+    accentClass: 'text-[#C95CFF]',
+    glowClass: 'top-0 left-1/2 -translate-x-1/2 w-[200px] h-[200px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(201,92,255,0.08)_0%,transparent_70%)]',
+    iconBgClass: 'bg-[radial-gradient(ellipse_at_center,rgba(201,92,255,0.1)_0%,rgba(14,14,26,0.4)_70%)]',
+    icon: `<svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+      <circle cx="28" cy="28" r="22" stroke="#C95CFF" stroke-width="2" fill="none" opacity="0.3" />
+      <circle cx="28" cy="28" r="16" stroke="#C95CFF" stroke-width="2.5" fill="#C95CFF" opacity="0.08" />
+      <path d="M42 22A16 16 0 0 0 14 19" stroke="#C95CFF" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M14 34A16 16 0 0 0 42 37" stroke="#C95CFF" stroke-width="2.5" stroke-linecap="round" />
+      <polyline points="42,14 42,22 34,22" stroke="#C95CFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <polyline points="14,42 14,34 22,34" stroke="#C95CFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <circle cx="28" cy="28" r="4" fill="#C95CFF" opacity="0.4" />
+    </svg>`,
+  },
+  {
+    label: 'Win',
+    title: 'Win Real Prizes',
+    description: 'Win iPhones, Rolexes, gaming PCs, and more. Prizes ship worldwide directly to your door.',
+    badgeClass: 'bg-[#FFBC70]/15 text-[#FFBC70] border border-[#FFBC70]/20',
+    accentClass: 'text-[#FFBC70]',
+    glowClass: 'top-0 left-0 w-[200px] h-[200px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,188,112,0.08)_0%,transparent_70%)]',
+    iconBgClass: 'bg-[radial-gradient(ellipse_at_center,rgba(255,188,112,0.1)_0%,rgba(14,14,26,0.4)_70%)]',
+    icon: `<svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+      <path d="M19 12H37V28C37 33 33 37 28 37C23 37 19 33 19 28V12Z" stroke="#FFBC70" stroke-width="2.5" fill="#FFBC70" opacity="0.15" />
+      <path d="M19 18H13C13 18 11.5 18 11.5 21C11.5 24 13 25.5 16 25.5H19" stroke="#FFBC70" stroke-width="2.5" stroke-linecap="round" fill="none" />
+      <path d="M37 18H43C43 18 44.5 18 44.5 21C44.5 24 43 25.5 40 25.5H37" stroke="#FFBC70" stroke-width="2.5" stroke-linecap="round" fill="none" />
+      <line x1="28" y1="37" x2="28" y2="43" stroke="#FFBC70" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="22" y1="43" x2="34" y2="43" stroke="#FFBC70" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M25 20L28 14L31 20" stroke="#FFBC70" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#FFBC70" opacity="0.3" />
+    </svg>`,
+  },
+]
+</script>
