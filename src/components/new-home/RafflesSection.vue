@@ -12,7 +12,7 @@
       </div>
       <router-link
         to="/rewards"
-        class="hidden sm:flex items-center gap-2 text-sm text-lavender font-semibold hover:text-[#FFBC70] transition-colors"
+        class="hidden sm:flex items-center gap-2 text-sm text-lavender font-semibold hover:text-gold transition-colors"
       >
         View All
         <svg
@@ -55,7 +55,7 @@
             <h3 class="text-base font-bold text-lavender mb-1 truncate">
               {{ raffle.name }}
             </h3>
-            <p class="text-sm text-[#FFBC70] font-semibold mb-3">
+            <p class="text-sm text-gold font-semibold mb-3">
               {{ raffle.value }}
             </p>
 
@@ -89,11 +89,13 @@
             </div>
 
             <!-- Enter button -->
-            <button
-              class="w-full bg-[#1a1a3e] border border-[#262638] text-lavender font-semibold rounded-xl py-2.5 text-sm hover:bg-[#262650] hover:border-[#3a3a5e] transition-all"
+            <BaseButton
+              variant="dark"
+              size="classic"
+              class="w-full !rounded-xl"
             >
               Enter Raffle
-            </button>
+            </BaseButton>
           </div>
         </div>
       </div>
@@ -102,6 +104,8 @@
 </template>
 
 <script setup lang="ts">
+import { BaseButton } from '@/components/ui/button'
+
 const raffles = [
   { name: 'PlayStation 5', value: '$499', emoji: '🎮', timeLeft: '2d 8h', entries: 1247 },
   { name: 'iPhone 16 Pro', value: '$1,199', emoji: '📱', timeLeft: '3d 16h', entries: 2103 },

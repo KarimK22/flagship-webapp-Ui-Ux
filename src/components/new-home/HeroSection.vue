@@ -33,12 +33,13 @@
 
           <!-- Single primary CTA -->
           <div class="flex flex-col sm:flex-row items-center gap-4 mb-10 lg:justify-start justify-center">
-            <button
-              class="bg-gradient-to-r from-[#FF7847] to-[#FFBC70] text-white font-bold rounded-full px-10 py-4 text-lg hover:opacity-90 transition-opacity shadow-[0_0_40px_rgba(255,120,71,0.3)]"
+            <GlowButton
+              :color="EButtonColor.ORANGE"
+              class="!h-12 px-10"
               @click="$emit('stake')"
             >
-              Start Staking
-            </button>
+              <span class="text-base font-bold">Start Staking</span>
+            </GlowButton>
             <button
               class="text-lavender font-semibold text-base hover:text-white transition-colors underline underline-offset-4 decoration-purple-gray/40"
               @click="$emit('learn-more')"
@@ -79,7 +80,7 @@
             <!-- Featured tag -->
             <div class="flex items-center gap-2 mb-4">
               <span
-                class="bg-gradient-to-r from-[#FF7847] to-[#FFBC70] text-white text-xs font-bold rounded-full px-3 py-1"
+                class="bg-orange1 text-white text-xs font-bold rounded-full px-3 py-1"
               >
                 FEATURED PRIZE
               </span>
@@ -107,7 +108,7 @@
               Rolex Submariner
             </h3>
             <p class="text-purple-gray text-sm mb-4">
-              Value: <span class="text-[#FFBC70] font-semibold">$20,000</span>
+              Value: <span class="text-gold font-semibold">$20,000</span>
             </p>
 
             <!-- Winner progress -->
@@ -117,7 +118,7 @@
             </div>
             <div class="w-full h-1.5 bg-[#1a1a3e] rounded-full overflow-hidden">
               <div
-                class="h-full bg-gradient-to-r from-[#C95CFF] to-[#3333FF] rounded-full"
+                class="h-full bg-gradient-to-r from-[#C95CFF] to-[#5858F5] rounded-full"
                 style="width: 68%"
               />
             </div>
@@ -129,6 +130,9 @@
 </template>
 
 <script setup lang="ts">
+import GlowButton from '@/components/ui/button/GlowButton.vue'
+import { EButtonColor } from '@/types/shared/button'
+
 defineEmits<{
   stake: []
   'learn-more': []

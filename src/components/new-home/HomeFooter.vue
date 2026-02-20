@@ -1,3 +1,8 @@
+<script setup lang="ts">
+import GlowButton from '@/components/ui/button/GlowButton.vue'
+import { EButtonColor } from '@/types/shared/button'
+</script>
+
 <template>
   <footer class="mt-8 px-6 md:px-16 lg:px-24 py-12 border-t border-[#1a1a3e]">
     <div class="max-w-5xl mx-auto">
@@ -14,11 +19,12 @@
         <p class="relative text-purple-gray mb-6 max-w-md mx-auto">
           Join 15,950+ stakers already earning daily rewards and winning real prizes.
         </p>
-        <button
-          class="relative bg-gradient-to-r from-[#FF7847] to-[#FFBC70] text-white font-bold rounded-full px-10 py-4 text-lg hover:opacity-90 transition-opacity shadow-[0_0_40px_rgba(255,120,71,0.25)]"
+        <GlowButton
+          :color="EButtonColor.ORANGE"
+          class="relative !h-12 px-10"
         >
-          Start Staking
-        </button>
+          <span class="text-base font-bold">Start Staking</span>
+        </GlowButton>
       </div>
 
       <!-- Bottom: Links -->

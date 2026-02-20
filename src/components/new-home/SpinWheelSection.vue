@@ -77,7 +77,7 @@
                 cy="200"
                 r="45"
                 fill="#0C0C14"
-                stroke="#3333FF"
+                stroke="#5858F5"
                 stroke-width="3"
               />
               <text
@@ -126,13 +126,14 @@
 
           <!-- Spin CTA -->
           <div class="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
-            <button
-              class="bg-gradient-to-r from-[#FF7847] to-[#FFBC70] text-white font-bold rounded-full px-8 py-3 text-base hover:opacity-90 transition-opacity shadow-[0_0_30px_rgba(255,120,71,0.25)]"
+            <GlowButton
+              :color="EButtonColor.ORANGE"
               :disabled="isSpinning"
+              class="!h-11 px-8"
               @click="handleSpin"
             >
-              {{ isSpinning ? 'Spinning...' : 'Spin Now!' }}
-            </button>
+              <span class="text-base font-bold">{{ isSpinning ? 'Spinning...' : 'Spin Now!' }}</span>
+            </GlowButton>
             <div class="flex items-center gap-2 bg-[rgba(14,14,26,0.8)] border border-[#262638] rounded-full px-4 py-2">
               <span class="text-3xl font-bold text-lavender">8</span>
               <span class="text-sm text-purple-gray">Spins<br>Ready</span>
@@ -146,6 +147,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import GlowButton from '@/components/ui/button/GlowButton.vue'
+import { EButtonColor } from '@/types/shared/button'
 
 const prizes = ['$25 LINGO', 'Powermiles', '$50 USDC', 'Raffle Entry', '$25 LINGO', 'Powermiles']
 const rewardTypes = ['USDC', 'Powermiles', 'Raffle Entries', 'LINGO Tokens', 'Premium Prizes']

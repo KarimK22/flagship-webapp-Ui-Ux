@@ -40,7 +40,7 @@
             class="bg-[#1a1a3e] border border-[#262638] rounded-xl p-4 mb-4"
           >
             <p class="text-lg font-bold text-lavender">{{ winner.prize }}</p>
-            <p class="text-sm text-[#FFBC70] font-semibold">{{ winner.value }}</p>
+            <p class="text-sm text-gold font-semibold">{{ winner.value }}</p>
           </div>
 
           <!-- Testimonial -->
@@ -53,7 +53,7 @@
       <!-- Live activity feed -->
       <div class="mt-12 bg-[rgba(14,14,26,0.8)] border border-[#262638] rounded-2xl p-6">
         <div class="flex items-center gap-2 mb-4">
-          <div class="w-2 h-2 rounded-full bg-[#4CAF50] animate-pulse" />
+          <div class="w-2 h-2 rounded-full bg-green1 animate-pulse" />
           <span class="text-sm font-semibold text-lavender">Live Wins</span>
         </div>
         <div class="space-y-3">
@@ -116,9 +116,9 @@ const winners = [
 
 const recentWins = [
   { user: 'alex_m', prize: 'AirPods Pro', time: '2m ago', color: '#C95CFF' },
-  { user: 'crypto_k', prize: '$50 USDC', time: '8m ago', color: '#4CAF50' },
+  { user: 'crypto_k', prize: '$50 USDC', time: '8m ago', color: '#5EB851' },
   { user: 'whale_3', prize: '250 Powermiles', time: '12m ago', color: '#FF7847' },
-  { user: 'luna_22', prize: 'Raffle Entry', time: '15m ago', color: '#3333FF' },
+  { user: 'luna_22', prize: 'Raffle Entry', time: '15m ago', color: '#5858F5' },
   { user: 'staker_99', prize: '$25 LINGO', time: '18m ago', color: '#FFBC70' },
 ]
 </script>

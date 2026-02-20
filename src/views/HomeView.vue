@@ -1,5 +1,8 @@
 <template>
-  <div class="flex flex-col w-full bg-[#0C0C14] -mt-20 -mb-24 pt-24 overflow-hidden">
+  <div class="flex flex-col w-full bg-background -mt-20 -mb-24 pt-24 overflow-hidden relative">
+    <!-- Background texture (same as StakingView) -->
+    <HeroBackground class="!w-screen !top-[200px]" />
+
     <!-- Hero: Clean headline + single CTA + featured prize -->
     <HeroSection
       @stake="handleStake"
@@ -46,6 +49,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import HeroBackground from '@/components/textures/HeroBackground.vue'
 import HeroSection from '@/components/new-home/HeroSection.vue'
 import HowItWorks from '@/components/new-home/HowItWorks.vue'
 import SpinWheelSection from '@/components/new-home/SpinWheelSection.vue'

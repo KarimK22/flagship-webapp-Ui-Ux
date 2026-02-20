@@ -78,17 +78,21 @@
 
       <!-- CTA -->
       <div class="text-center mt-12">
-        <button
-          class="bg-gradient-to-r from-[#FF7847] to-[#FFBC70] text-white font-bold rounded-full px-10 py-4 text-lg hover:opacity-90 transition-opacity shadow-[0_0_40px_rgba(255,120,71,0.25)]"
+        <GlowButton
+          :color="EButtonColor.ORANGE"
+          class="!h-12 px-10"
         >
-          Start Staking Now
-        </button>
+          <span class="text-base font-bold">Start Staking Now</span>
+        </GlowButton>
       </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+import GlowButton from '@/components/ui/button/GlowButton.vue'
+import { EButtonColor } from '@/types/shared/button'
+
 const tiers = [
   {
     name: 'Bronze',
@@ -127,11 +131,11 @@ const tiers = [
     name: 'Diamond',
     multiplier: '5x',
     stakeMin: '$50,000+',
-    borderClass: 'border-[#A8D8FF]/30 hover:border-[#A8D8FF]/60',
-    glowClass: 'bg-[#A8D8FF]/20',
-    badgeBgClass: 'bg-gradient-to-br from-[#A8D8FF]/20 to-[#C4B5FD]/20 border border-[#A8D8FF]/30',
-    textClass: 'text-[#A8D8FF]',
-    checkClass: 'text-[#A8D8FF]',
+    borderClass: 'border-[#F1E6FA]/30 hover:border-[#F1E6FA]/60',
+    glowClass: 'bg-[#F1E6FA]/20',
+    badgeBgClass: 'bg-gradient-to-br from-[#F1E6FA]/20 to-[#C4B5FD]/20 border border-[#F1E6FA]/30',
+    textClass: 'text-[#F1E6FA]',
+    checkClass: 'text-[#F1E6FA]',
     benefits: ['5 daily spins', '5x raffle entries', 'Exclusive prizes'],
   },
 ]
