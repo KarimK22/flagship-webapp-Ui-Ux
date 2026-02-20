@@ -30,7 +30,7 @@
     <SpinWheelSection />
 
     <!-- Divider -->
-    <div class="w-full h-px bg-gradient-to-r from-transparent via-[#262638] to-transparent" />
+    <div class="w-full h-px bg-gradient-to-r from-transparent via-dark3 to-transparent" />
 
     <!-- Staking Card: APY display with neon glow gauge -->
     <section class="px-6 md:px-16 lg:px-24 py-10">
@@ -44,19 +44,19 @@
     </section>
 
     <!-- Divider -->
-    <div class="w-full h-px bg-gradient-to-r from-transparent via-[#262638] to-transparent" />
+    <div class="w-full h-px bg-gradient-to-r from-transparent via-dark3 to-transparent" />
 
     <!-- Live Raffles: Cards with enter CTA -->
     <RafflesSection />
 
     <!-- Divider -->
-    <div class="w-full h-px bg-gradient-to-r from-transparent via-[#262638] to-transparent" />
+    <div class="w-full h-px bg-gradient-to-r from-transparent via-dark3 to-transparent" />
 
     <!-- Live Wins + Trading Boosts: Side by side -->
     <section class="px-6 md:px-16 lg:px-24 py-10">
       <div class="max-w-5xl mx-auto flex flex-col md:flex-row gap-6">
         <!-- Live Wins -->
-        <div class="flex-1 bg-[rgba(14,14,26,0.8)] border border-[#262638] rounded-2xl p-6 backdrop-blur-sm">
+        <div class="flex-1 border border-[color-mix(in_srgb,var(--color-purple-gray)_25%,transparent)] bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_srgb,var(--color-purple-gray)_35%,transparent)_0%,color-mix(in_srgb,var(--color-dark2)_90%,transparent)_55%,color-mix(in_srgb,var(--color-dark1)_90%,transparent)_100%)] shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-purple-gray)_15%,transparent)] rounded-2xl p-6">
           <LiveWins :wins="liveWins" />
         </div>
         <!-- Trading Boosts -->
@@ -67,7 +67,7 @@
     </section>
 
     <!-- Divider -->
-    <div class="w-full h-px bg-gradient-to-r from-transparent via-[#262638] to-transparent" />
+    <div class="w-full h-px bg-gradient-to-r from-transparent via-dark3 to-transparent" />
 
     <!-- Dream Reward: Featured reward with progress ring -->
     <DreamRewardCard
@@ -91,7 +91,7 @@
     <StakingTiers />
 
     <!-- Divider -->
-    <div class="w-full h-px bg-gradient-to-r from-transparent via-[#262638] to-transparent" />
+    <div class="w-full h-px bg-gradient-to-r from-transparent via-dark3 to-transparent" />
 
     <!-- Social Proof: Real winners + live feed -->
     <SocialProof />

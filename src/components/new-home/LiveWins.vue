@@ -1,11 +1,11 @@
 <template>
   <div>
-    <h3 class="text-2xl md:text-3xl font-bold text-lavender mb-5">Live Wins</h3>
+    <h3 class="text-2xl md:text-3xl font-medium text-lavender mb-5">Live Wins</h3>
     <div class="flex flex-col gap-1">
       <div
         v-for="(win, i) in wins"
         :key="i"
-        class="flex items-center gap-3 py-3 border-b border-[#1a1a3e] last:border-0"
+        class="flex items-center gap-3 py-3 border-b border-dark3 last:border-0"
       >
         <!-- Avatar -->
         <div

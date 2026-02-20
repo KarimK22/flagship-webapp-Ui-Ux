@@ -1,5 +1,5 @@
 <template>
-  <div class="relative border border-[#262638] rounded-[32px] p-5 overflow-hidden flex items-center gap-5">
+  <div class="relative border border-[color-mix(in_srgb,var(--color-purple-gray)_25%,transparent)] bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_srgb,var(--color-purple-gray)_35%,transparent)_0%,color-mix(in_srgb,var(--color-dark2)_90%,transparent)_55%,color-mix(in_srgb,var(--color-dark1)_90%,transparent)_100%)] shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-purple-gray)_15%,transparent)] rounded-[32px] p-5 overflow-hidden flex items-center gap-5">
     <!-- APY Gauge (Squircle) -->
     <div class="relative w-[152px] h-[152px] flex-shrink-0">
       <!-- Background squircle -->
@@ -58,13 +58,13 @@
       <div class="flex items-center gap-2.5 mb-1">
         <span class="text-lg font-semibold text-lavender">Staking</span>
         <span
-          class="rounded-full px-4 py-1.5 text-xs font-bold"
+          class="rounded-[80px] px-4 py-1.5 text-xs font-bold"
           :class="tierClass"
         >
           {{ tier }}
         </span>
       </div>
-      <p class="text-[42px] font-bold text-lavender leading-tight tracking-tight">
+      <p class="text-[42px] font-medium text-lavender leading-tight tracking-[-2.4px]">
         $ {{ stakedAmount.toLocaleString() }}
       </p>
       <p class="text-sm text-purple-gray mt-0.5">Staked</p>
@@ -114,11 +114,11 @@ const props = defineProps<{
 
 const tierClass = computed(() => {
   switch (props.tier.toLowerCase()) {
-    case 'gold': return 'bg-transparent text-[#FFBC70] border border-[#FF9D5C]/30'
-    case 'silver': return 'bg-transparent text-[#8A9AC2] border border-[#8A9AC2]/30'
-    case 'diamond': return 'bg-transparent text-[#F1E6FA] border border-[#F1E6FA]/30'
-    case 'bronze': return 'bg-transparent text-[#EF8674] border border-[#EF8674]/30'
-    default: return 'bg-transparent text-[#FFBC70] border border-[#FF9D5C]/30'
+    case 'gold': return 'bg-transparent text-tier-gold border border-tier-gold/30'
+    case 'silver': return 'bg-transparent text-tier-silver border border-tier-silver/30'
+    case 'diamond': return 'bg-transparent text-tier-diamond border border-tier-diamond/30'
+    case 'bronze': return 'bg-transparent text-tier-bronze border border-tier-bronze/30'
+    default: return 'bg-transparent text-tier-gold border border-tier-gold/30'
   }
 })
 </script>

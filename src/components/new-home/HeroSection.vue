@@ -15,7 +15,7 @@
         <!-- Left: Headline + CTA -->
         <div class="flex-1 text-center lg:text-left">
           <h1
-            class="text-4xl md:text-5xl lg:text-6xl font-bold text-lavender leading-tight tracking-tight mb-6"
+            class="text-4xl md:text-5xl lg:text-6xl font-normal text-lavender leading-tight tracking-[-2.24px] mb-6"
           >
             Stake $500.<br />
             <span
@@ -26,7 +26,7 @@
             <br />in real prizes.
           </h1>
 
-          <p class="text-lg text-purple-gray mb-8 max-w-lg mx-auto lg:mx-0">
+          <p class="text-lg text-lavender/70 mb-8 max-w-lg mx-auto lg:mx-0">
             Stake your LINGO tokens, earn daily spins, and win real-world prizes
             from iPhones to Rolexes.
           </p>
@@ -34,7 +34,7 @@
           <!-- Single primary CTA -->
           <div class="flex flex-col sm:flex-row items-center gap-4 mb-10 lg:justify-start justify-center">
             <GlowButton
-              :color="EButtonColor.ORANGE"
+              :color="EButtonColor.BLUE"
               class="!h-12 px-10"
               @click="$emit('stake')"
             >
@@ -49,19 +49,19 @@
           </div>
 
           <!-- Stats bar -->
-          <div class="inline-flex flex-wrap items-center gap-6 lg:gap-0 justify-center lg:justify-start bg-[rgba(14,14,26,0.6)] border border-[#262638] rounded-2xl px-2 py-3">
+          <div class="inline-flex flex-wrap items-center gap-6 lg:gap-0 justify-center lg:justify-start border border-[color-mix(in_srgb,var(--color-purple-gray)_25%,transparent)] bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_srgb,var(--color-purple-gray)_35%,transparent)_0%,color-mix(in_srgb,var(--color-dark2)_90%,transparent)_55%,color-mix(in_srgb,var(--color-dark1)_90%,transparent)_100%)] shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-purple-gray)_15%,transparent)] rounded-2xl px-2 py-3">
             <div class="text-center px-5">
-              <p class="text-2xl font-bold text-lavender">15,950+</p>
+              <p class="text-2xl font-semibold text-lavender">15,950+</p>
               <p class="text-xs text-purple-gray mt-1">Active Stakers</p>
             </div>
-            <div class="w-px h-12 bg-[#3a3a5e] hidden sm:block" />
+            <div class="w-px h-12 bg-[color-mix(in_srgb,var(--color-purple-gray)_30%,transparent)] hidden sm:block" />
             <div class="text-center px-5">
-              <p class="text-2xl font-bold text-lavender">$127K+</p>
+              <p class="text-2xl font-semibold text-lavender">$127K+</p>
               <p class="text-xs text-purple-gray mt-1">Prizes Awarded</p>
             </div>
-            <div class="w-px h-12 bg-[#3a3a5e] hidden sm:block" />
+            <div class="w-px h-12 bg-[color-mix(in_srgb,var(--color-purple-gray)_30%,transparent)] hidden sm:block" />
             <div class="text-center px-5">
-              <p class="text-2xl font-bold text-lavender">$2.4M+</p>
+              <p class="text-2xl font-semibold text-lavender">$2.4M+</p>
               <p class="text-xs text-purple-gray mt-1">Total Staked</p>
             </div>
           </div>
@@ -70,7 +70,7 @@
         <!-- Right: Featured Prize Card -->
         <div class="flex-shrink-0 w-full max-w-[380px]">
           <div
-            class="relative bg-[rgba(14,14,26,0.8)] border border-[#262638] rounded-3xl p-6 backdrop-blur-sm overflow-hidden"
+            class="relative border border-[color-mix(in_srgb,var(--color-purple-gray)_25%,transparent)] bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_srgb,var(--color-purple-gray)_35%,transparent)_0%,color-mix(in_srgb,var(--color-dark2)_90%,transparent)_55%,color-mix(in_srgb,var(--color-dark1)_90%,transparent)_100%)] shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-purple-gray)_15%,transparent)] rounded-3xl p-6 overflow-hidden"
           >
             <!-- Card glow -->
             <div
@@ -80,7 +80,7 @@
             <!-- Featured tag -->
             <div class="flex items-center gap-2 mb-4">
               <span
-                class="bg-orange1 text-white text-xs font-bold rounded-full px-3 py-1"
+                class="bg-sosiska/[88%] backdrop-blur-[2px] text-lavender text-xs font-bold rounded-[80px] px-3 py-1"
               >
                 FEATURED PRIZE
               </span>
@@ -104,10 +104,10 @@
             </div>
 
             <!-- Prize info -->
-            <h3 class="text-xl font-bold text-lavender mb-1">
+            <h3 class="text-xl font-medium text-lavender mb-1">
               Rolex Submariner
             </h3>
-            <p class="text-purple-gray text-sm mb-4">
+            <p class="text-lavender/70 text-sm mb-4">
               Value: <span class="text-gold font-semibold">$20,000</span>
             </p>
 
@@ -116,7 +116,7 @@
               <span>842 participants</span>
               <span>Drawing in 4d 12h</span>
             </div>
-            <div class="w-full h-1.5 bg-[#1a1a3e] rounded-full overflow-hidden">
+            <div class="w-full h-1.5 bg-dark3 rounded-full overflow-hidden">
               <div
                 class="h-full bg-gradient-to-r from-[#C95CFF] to-[#5858F5] rounded-full"
                 style="width: 68%"

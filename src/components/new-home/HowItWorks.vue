@@ -2,10 +2,10 @@
   <section class="px-6 md:px-16 lg:px-24 py-20">
     <div class="max-w-5xl mx-auto">
       <!-- Section header -->
-      <h2 class="text-3xl md:text-4xl font-bold text-lavender text-center mb-4">
+      <h2 class="text-3xl md:text-4xl font-medium text-lavender text-center mb-4">
         How It Works
       </h2>
-      <p class="text-purple-gray text-center text-lg mb-14 max-w-xl mx-auto">
+      <p class="text-lavender/70 text-center text-lg mb-14 max-w-xl mx-auto">
         Three simple steps to start winning real prizes
       </p>
 
@@ -14,7 +14,7 @@
         <div
           v-for="(step, i) in steps"
           :key="i"
-          class="relative group bg-[rgba(14,14,26,0.8)] border border-[#262638] rounded-2xl p-6 md:p-8 backdrop-blur-sm overflow-hidden hover:border-[#3a3a5e] transition-all duration-300"
+          class="relative group border border-[color-mix(in_srgb,var(--color-purple-gray)_25%,transparent)] bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_srgb,var(--color-purple-gray)_35%,transparent)_0%,color-mix(in_srgb,var(--color-dark2)_90%,transparent)_55%,color-mix(in_srgb,var(--color-dark1)_90%,transparent)_100%)] shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-purple-gray)_15%,transparent)] rounded-2xl p-6 md:p-8 overflow-hidden transition-[border-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--color-lavender)_50%,transparent)] hover:shadow-[inset_0_0_48px_color-mix(in_srgb,var(--color-lavender)_20%,transparent),0_12px_30px_color-mix(in_srgb,var(--color-dark1)_40%,transparent)]"
         >
           <!-- Background glow per card -->
           <div
@@ -42,15 +42,15 @@
           </div>
 
           <!-- Title & description -->
-          <h3 class="text-xl font-bold text-lavender mb-2">{{ step.title }}</h3>
-          <p class="text-purple-gray text-sm leading-relaxed">
+          <h3 class="text-xl font-medium text-lavender mb-2">{{ step.title }}</h3>
+          <p class="text-lavender/70 text-sm leading-relaxed">
             {{ step.description }}
           </p>
 
           <!-- Connector arrow (hidden on mobile, last card) -->
           <div
             v-if="i < steps.length - 1"
-            class="hidden md:flex absolute top-1/2 -right-3 translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[rgba(14,14,26,0.9)] border border-[#262638] items-center justify-center z-20"
+            class="hidden md:flex absolute top-1/2 -right-3 translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-dark2 border border-[color-mix(in_srgb,var(--color-dark3)_80%,transparent)] items-center justify-center z-20"
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
               <path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="#FF7847" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />

@@ -4,23 +4,23 @@ import { EButtonColor } from '@/types/shared/button'
 </script>
 
 <template>
-  <footer class="mt-8 px-6 md:px-16 lg:px-24 py-12 border-t border-[#1a1a3e]">
+  <footer class="mt-8 px-6 md:px-16 lg:px-24 py-12 border-t border-dark3">
     <div class="max-w-5xl mx-auto">
       <!-- Top: CTA banner -->
       <div
-        class="relative bg-[rgba(14,14,26,0.8)] border border-[#262638] rounded-2xl p-8 md:p-12 mb-12 overflow-hidden text-center"
+        class="relative border border-[color-mix(in_srgb,var(--color-purple-gray)_25%,transparent)] bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_srgb,var(--color-purple-gray)_35%,transparent)_0%,color-mix(in_srgb,var(--color-dark2)_90%,transparent)_55%,color-mix(in_srgb,var(--color-dark1)_90%,transparent)_100%)] shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-purple-gray)_15%,transparent)] rounded-2xl p-8 md:p-12 mb-12 overflow-hidden text-center"
       >
         <div
           class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,120,71,0.06)_0%,transparent_60%)] pointer-events-none"
         />
-        <h2 class="relative text-2xl md:text-3xl font-bold text-lavender mb-3">
+        <h2 class="relative text-2xl md:text-3xl font-medium text-lavender mb-3">
           Ready to Start Winning?
         </h2>
-        <p class="relative text-purple-gray mb-6 max-w-md mx-auto">
+        <p class="relative text-lavender/70 mb-6 max-w-md mx-auto">
           Join 15,950+ stakers already earning daily rewards and winning real prizes.
         </p>
         <GlowButton
-          :color="EButtonColor.ORANGE"
+          :color="EButtonColor.BLUE"
           class="relative !h-12 px-10"
         >
           <span class="text-base font-bold">Start Staking</span>

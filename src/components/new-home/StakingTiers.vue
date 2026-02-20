@@ -2,10 +2,10 @@
   <section class="px-6 md:px-16 lg:px-24 py-20">
     <div class="max-w-5xl mx-auto">
       <!-- Header -->
-      <h2 class="text-3xl md:text-4xl font-bold text-lavender text-center mb-4">
+      <h2 class="text-3xl md:text-4xl font-medium text-lavender text-center mb-4">
         The More You Stake,<br>The More You Win
       </h2>
-      <p class="text-purple-gray text-center text-lg mb-14 max-w-xl mx-auto">
+      <p class="text-lavender/70 text-center text-lg mb-14 max-w-xl mx-auto">
         Higher tiers unlock bigger multipliers on all your rewards
       </p>
 
@@ -14,8 +14,8 @@
         <div
           v-for="tier in tiers"
           :key="tier.name"
-          class="relative bg-[rgba(14,14,26,0.8)] border rounded-2xl p-5 md:p-6 text-center overflow-hidden transition-all duration-300 hover:scale-[1.02]"
-          :class="tier.borderClass"
+          class="relative border border-[color-mix(in_srgb,var(--color-purple-gray)_25%,transparent)] bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_srgb,var(--color-purple-gray)_35%,transparent)_0%,color-mix(in_srgb,var(--color-dark2)_90%,transparent)_55%,color-mix(in_srgb,var(--color-dark1)_90%,transparent)_100%)] shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-purple-gray)_15%,transparent)] rounded-2xl p-5 md:p-6 text-center overflow-hidden transition-[border-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5"
+          :class="tier.hoverClass"
         >
           <!-- Glow effect -->
           <div
@@ -38,7 +38,7 @@
 
           <!-- Tier name -->
           <h3
-            class="text-lg md:text-xl font-bold mb-2"
+            class="text-lg md:text-xl font-medium mb-2"
             :class="tier.textClass"
           >
             {{ tier.name }}
@@ -54,7 +54,7 @@
             <li
               v-for="benefit in tier.benefits"
               :key="benefit"
-              class="flex items-start gap-2 text-sm text-purple-gray"
+              class="flex items-start gap-2 text-sm text-lavender/70"
             >
               <svg
                 class="w-4 h-4 flex-shrink-0 mt-0.5"
@@ -79,7 +79,7 @@
       <!-- CTA -->
       <div class="text-center mt-12">
         <GlowButton
-          :color="EButtonColor.ORANGE"
+          :color="EButtonColor.BLUE"
           class="!h-12 px-10"
         >
           <span class="text-base font-bold">Start Staking Now</span>
@@ -98,44 +98,44 @@ const tiers = [
     name: 'Bronze',
     multiplier: '1x',
     stakeMin: '$500+',
-    borderClass: 'border-[#EF8674]/20 hover:border-[#EF8674]/40',
-    glowClass: 'bg-[#EF8674]/10',
-    badgeBgClass: 'bg-[#EF8674]/10 border border-[#EF8674]/20',
-    textClass: 'text-[#EF8674]',
-    checkClass: 'text-[#EF8674]',
+    hoverClass: 'hover:border-tier-bronze/40 hover:shadow-[inset_0_0_48px_color-mix(in_srgb,var(--color-tier-bronze)_15%,transparent)]',
+    glowClass: 'bg-tier-bronze/10',
+    badgeBgClass: 'bg-tier-bronze/10 border border-tier-bronze/20',
+    textClass: 'text-tier-bronze',
+    checkClass: 'text-tier-bronze',
     benefits: ['1 daily spin', '1x raffle entries', 'Basic rewards'],
   },
   {
     name: 'Silver',
     multiplier: '2x',
     stakeMin: '$2,500+',
-    borderClass: 'border-[#8A9AC2]/20 hover:border-[#8A9AC2]/40',
-    glowClass: 'bg-[#8A9AC2]/10',
-    badgeBgClass: 'bg-[#8A9AC2]/10 border border-[#8A9AC2]/20',
-    textClass: 'text-[#8A9AC2]',
-    checkClass: 'text-[#8A9AC2]',
+    hoverClass: 'hover:border-tier-silver/40 hover:shadow-[inset_0_0_48px_color-mix(in_srgb,var(--color-tier-silver)_15%,transparent)]',
+    glowClass: 'bg-tier-silver/10',
+    badgeBgClass: 'bg-tier-silver/10 border border-tier-silver/20',
+    textClass: 'text-tier-silver',
+    checkClass: 'text-tier-silver',
     benefits: ['2 daily spins', '2x raffle entries', 'Boosted rewards'],
   },
   {
     name: 'Gold',
     multiplier: '3x',
     stakeMin: '$10,000+',
-    borderClass: 'border-[#FFBC70]/20 hover:border-[#FFBC70]/40',
-    glowClass: 'bg-[#FFBC70]/10',
-    badgeBgClass: 'bg-[#FFBC70]/10 border border-[#FFBC70]/20',
-    textClass: 'text-[#FFBC70]',
-    checkClass: 'text-[#FFBC70]',
+    hoverClass: 'hover:border-tier-gold/40 hover:shadow-[inset_0_0_48px_color-mix(in_srgb,var(--color-tier-gold)_15%,transparent)]',
+    glowClass: 'bg-tier-gold/10',
+    badgeBgClass: 'bg-tier-gold/10 border border-tier-gold/20',
+    textClass: 'text-tier-gold',
+    checkClass: 'text-tier-gold',
     benefits: ['3 daily spins', '3x raffle entries', 'Premium prizes'],
   },
   {
     name: 'Diamond',
     multiplier: '5x',
     stakeMin: '$50,000+',
-    borderClass: 'border-[#F1E6FA]/30 hover:border-[#F1E6FA]/60',
-    glowClass: 'bg-[#F1E6FA]/20',
-    badgeBgClass: 'bg-gradient-to-br from-[#F1E6FA]/20 to-[#C4B5FD]/20 border border-[#F1E6FA]/30',
-    textClass: 'text-[#F1E6FA]',
-    checkClass: 'text-[#F1E6FA]',
+    hoverClass: 'hover:border-tier-diamond/60 hover:shadow-[inset_0_0_48px_color-mix(in_srgb,var(--color-tier-diamond)_20%,transparent)]',
+    glowClass: 'bg-tier-diamond/20',
+    badgeBgClass: 'bg-gradient-to-br from-tier-diamond/20 to-[#C4B5FD]/20 border border-tier-diamond/30',
+    textClass: 'text-tier-diamond',
+    checkClass: 'text-tier-diamond',
     benefits: ['5 daily spins', '5x raffle entries', 'Exclusive prizes'],
   },
 ]

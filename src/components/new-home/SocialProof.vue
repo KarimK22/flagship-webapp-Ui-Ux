@@ -2,10 +2,10 @@
   <section class="px-6 md:px-16 lg:px-24 py-20">
     <div class="max-w-5xl mx-auto">
       <!-- Header -->
-      <h2 class="text-3xl md:text-4xl font-bold text-lavender text-center mb-4">
+      <h2 class="text-3xl md:text-4xl font-medium text-lavender text-center mb-4">
         Real People. Real Prizes.
       </h2>
-      <p class="text-purple-gray text-center text-lg mb-14 max-w-xl mx-auto">
+      <p class="text-lavender/70 text-center text-lg mb-14 max-w-xl mx-auto">
         Join thousands of winners already earning real rewards
       </p>
 
@@ -14,7 +14,7 @@
         <div
           v-for="winner in winners"
           :key="winner.name"
-          class="bg-[rgba(14,14,26,0.8)] border border-[#262638] rounded-2xl p-6 hover:border-[#3a3a5e] transition-colors"
+          class="border border-[color-mix(in_srgb,var(--color-purple-gray)_25%,transparent)] bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_srgb,var(--color-purple-gray)_35%,transparent)_0%,color-mix(in_srgb,var(--color-dark2)_90%,transparent)_55%,color-mix(in_srgb,var(--color-dark1)_90%,transparent)_100%)] shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-purple-gray)_15%,transparent)] rounded-2xl p-6 transition-[border-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--color-lavender)_50%,transparent)] hover:shadow-[inset_0_0_48px_color-mix(in_srgb,var(--color-lavender)_20%,transparent),0_12px_30px_color-mix(in_srgb,var(--color-dark1)_40%,transparent)]"
         >
           <!-- User info -->
           <div class="flex items-center gap-3 mb-4">
@@ -37,21 +37,21 @@
 
           <!-- Prize won -->
           <div
-            class="bg-[#1a1a3e] border border-[#262638] rounded-xl p-4 mb-4"
+            class="bg-dark3 border border-[color-mix(in_srgb,var(--color-dark3)_80%,transparent)] rounded-xl p-4 mb-4"
           >
-            <p class="text-lg font-bold text-lavender">{{ winner.prize }}</p>
+            <p class="text-lg font-medium text-lavender">{{ winner.prize }}</p>
             <p class="text-sm text-gold font-semibold">{{ winner.value }}</p>
           </div>
 
           <!-- Testimonial -->
-          <p class="text-sm text-purple-gray leading-relaxed italic">
+          <p class="text-sm text-lavender/70 leading-relaxed italic">
             "{{ winner.quote }}"
           </p>
         </div>
       </div>
 
       <!-- Live activity feed -->
-      <div class="mt-12 bg-[rgba(14,14,26,0.8)] border border-[#262638] rounded-2xl p-6">
+      <div class="mt-12 border border-[color-mix(in_srgb,var(--color-purple-gray)_25%,transparent)] bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_srgb,var(--color-purple-gray)_35%,transparent)_0%,color-mix(in_srgb,var(--color-dark2)_90%,transparent)_55%,color-mix(in_srgb,var(--color-dark1)_90%,transparent)_100%)] shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-purple-gray)_15%,transparent)] rounded-2xl p-6">
         <div class="flex items-center gap-2 mb-4">
           <div class="w-2 h-2 rounded-full bg-green1 animate-pulse" />
           <span class="text-sm font-semibold text-lavender">Live Wins</span>
@@ -60,7 +60,7 @@
           <div
             v-for="(win, i) in recentWins"
             :key="i"
-            class="flex items-center justify-between py-2 border-b border-[#1a1a3e] last:border-0"
+            class="flex items-center justify-between py-2 border-b border-dark3 last:border-0"
           >
             <div class="flex items-center gap-3">
               <div

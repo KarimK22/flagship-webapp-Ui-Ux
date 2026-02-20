@@ -3,10 +3,10 @@
     <!-- Header -->
     <div class="flex items-center justify-between mb-8 px-6 md:px-16 lg:px-24">
       <div>
-        <h2 class="text-3xl md:text-4xl font-bold text-lavender mb-1">
+        <h2 class="text-3xl md:text-4xl font-medium text-lavender mb-1">
           Live Raffles
         </h2>
-        <p class="text-purple-gray text-base">
+        <p class="text-lavender/70 text-base">
           Enter for a chance to win — new prizes every week
         </p>
       </div>

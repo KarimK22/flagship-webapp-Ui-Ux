@@ -105,10 +105,10 @@
 
         <!-- Right: Info + CTA -->
         <div class="flex-1 text-center lg:text-left">
-          <h2 class="text-3xl md:text-4xl font-bold text-lavender mb-4">
+          <h2 class="text-3xl md:text-4xl font-medium text-lavender mb-4">
             Spin & Win<br>Guaranteed!
           </h2>
-          <p class="text-purple-gray text-lg mb-6 max-w-md mx-auto lg:mx-0">
+          <p class="text-lavender/70 text-lg mb-6 max-w-md mx-auto lg:mx-0">
             Every stake earns you daily wheel spins. Every spin wins a prize — no
             empty slots. From Powermiles to premium rewards.
           </p>
@@ -118,7 +118,7 @@
             <span
               v-for="reward in rewardTypes"
               :key="reward"
-              class="bg-[#1a1a3e] border border-[#262638] rounded-full px-4 py-2 text-sm text-lavender font-medium"
+              class="bg-dark3 border border-[color-mix(in_srgb,var(--color-dark3)_80%,transparent)] rounded-full px-4 py-2 text-sm text-lavender font-medium"
             >
               {{ reward }}
             </span>
@@ -127,14 +127,14 @@
           <!-- Spin CTA -->
           <div class="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
             <GlowButton
-              :color="EButtonColor.ORANGE"
+              :color="EButtonColor.BLUE"
               :disabled="isSpinning"
               class="!h-11 px-8"
               @click="handleSpin"
             >
               <span class="text-base font-bold">{{ isSpinning ? 'Spinning...' : 'Spin Now!' }}</span>
             </GlowButton>
-            <div class="flex items-center gap-2 bg-[rgba(14,14,26,0.8)] border border-[#262638] rounded-full px-4 py-2">
+            <div class="flex items-center gap-2 border border-[color-mix(in_srgb,var(--color-purple-gray)_25%,transparent)] bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_srgb,var(--color-purple-gray)_35%,transparent)_0%,color-mix(in_srgb,var(--color-dark2)_90%,transparent)_55%,color-mix(in_srgb,var(--color-dark1)_90%,transparent)_100%)] rounded-full px-4 py-2">
               <span class="text-3xl font-bold text-lavender">8</span>
               <span class="text-sm text-purple-gray">Spins<br>Ready</span>
             </div>
