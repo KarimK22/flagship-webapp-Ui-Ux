@@ -4,6 +4,7 @@ import PageHero from '@/components/membership/PageHero.vue'
 import GlowButton from '@/components/ui/button/GlowButton.vue'
 import LingoScoreDashboard from '@/components/lingo-score/LingoScoreDashboard.vue'
 import TierProgressionCard from '@/components/lingo-score/TierProgressionCard.vue'
+import TierComparisonCard from '@/components/lingo-score/TierComparisonCard.vue'
 import NewTierCards from '@/components/new-home/NewTierCards.vue'
 import { useGetMe } from '@/composables/get-me'
 import { useTranslation } from '@/composables/use-i18n'
@@ -62,6 +63,14 @@ const membershipExplainers = computed<HowItWorksSection[]>(() => [
     <!-- LINGO Score Dashboard -->
     <div class="container max-w-[1320px] mb-12">
       <LingoScoreDashboard v-if="isConnected" />
+    </div>
+
+    <!-- You vs Next Tier — side-by-side comparison -->
+    <div
+      v-if="isConnected"
+      class="container max-w-[1320px] mb-12"
+    >
+      <TierComparisonCard />
     </div>
 
     <!-- How It Works — right after score, before progression details -->

@@ -7,12 +7,22 @@ import MissingBenefitsCard from './MissingBenefitsCard.vue'
 import GlowButton from '@/components/ui/button/GlowButton.vue'
 import { EButtonColor } from '@/types/shared/button'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 
 defineProps<{
   compact?: boolean
 }>()
 
 const router = useRouter()
+const { t } = useI18n()
+
+const typeIcons: Record<string, string> = {
+  spins: '🎡',
+  pm: '⚡',
+  shield: '🛡️',
+  raffle: '🎟️',
+  special: '✨',
+}
 
 const {
   totalScore,
@@ -129,6 +139,36 @@ function goToStaking() {
       </div>
     </div>
 
+    <!-- What You're Missing (compact teaser) -->
+    <div
+      v-if="nextTier && missingBenefits.length > 0"
+      class="mt-4"
+    >
+      <div class="text-[10px] uppercase tracking-wider text-purple-gray/60 font-semibold mb-2 px-0.5">
+        {{ t('tierProgression.whatYoureMissing') }}
+      </div>
+      <div class="space-y-1.5">
+        <div
+          v-for="benefit in missingBenefits.slice(0, 3)"
+          :key="benefit.label"
+          class="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-dark2/40 border border-[color-mix(in_srgb,var(--color-purple-gray)_8%,transparent)]"
+        >
+          <span class="text-xs flex-shrink-0">{{ typeIcons[benefit.type] || '⭐' }}</span>
+          <span class="text-[11px] text-purple-gray/80 flex-1 min-w-0 truncate">{{ benefit.label }}</span>
+          <span class="text-[10px] text-purple-gray/50 line-through flex-shrink-0">{{ benefit.currentValue }}</span>
+          <svg class="w-2.5 h-2.5 text-purple-gray/30 flex-shrink-0" viewBox="0 0 12 12" fill="none">
+            <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span
+            class="text-[11px] font-semibold flex-shrink-0"
+            :style="{ color: nextTier.hexColor }"
+          >
+            {{ benefit.nextValue }}
+          </span>
+        </div>
+      </div>
+    </div>
+
     <!-- CTA -->
     <button
       v-if="nextTier"
@@ -140,7 +180,7 @@ function goToStaking() {
       }"
       @click="router.push('/membership')"
     >
-      View Full Progression
+      {{ t('tierProgression.viewFullProgression') }}
     </button>
   </div>
 

@@ -1770,6 +1770,7 @@
     "target": "Target",
     "startEarning": "Start Earning Points",
     "viewFullProgression": "View Full Progression",
+    "whatYoureMissing": "What you're missing",
     "unlockWith": "Unlock with {tier}",
     "missingOut": "Here's what you're missing out on",
     "required": "Required",
@@ -1931,5 +1932,28 @@
         "item3": "Explorer, Member, and Holder only need score + stake amount — no lock duration requirement"
       }
     }
+  },
+  "tierComparison": {
+    "title": "You vs Next Tier",
+    "subtitle": "See what upgrades are waiting for you",
+    "yourTier": "Your Tier",
+    "nextTier": "Next Tier",
+    "ptsAway": "pts away",
+    "none": "None",
+    "starterOnly": "Starter only",
+    "moreTiers": "More tiers",
+    "howToReach": "How to reach {tier} →",
+    "rows": {
+      "spins": "Spins / week",
+      "pmBonus": "PM Bonus",
+      "shield": "Expiry Shield",
+      "maxSpins": "Max Spins (w/ bonus)",
+      "raffleAccess": "Raffle Access"
+    }
+  },
+  "upgradeNudge": {
+    "pmEarnRate": "members earn {bonus} more PM — you're {points} points away",
+    "wheels": "members get {spins} spins/week — you're {points} points away",
+    "raffles": "Unlock higher-tier raffles by reaching {tier}"
   }
 }

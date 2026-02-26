@@ -11,6 +11,8 @@ import BuyLingoBanner from '@/components/staking-view/BuyLingoBanner.vue'
 import ClaimSummaryCard from '@/components/staking-view/ClaimSummaryCard.vue'
 import PMEarnRateCard from '@/components/staking-view/PMEarnRateCard.vue'
 import TierProgressionCard from '@/components/lingo-score/TierProgressionCard.vue'
+import TierComparisonCard from '@/components/lingo-score/TierComparisonCard.vue'
+import UpgradeNudge from '@/components/lingo-score/UpgradeNudge.vue'
 import HowItWorksCard from '@/components/ui/HowItWorksCard.vue'
 import type { HowItWorksSection } from '@/components/ui/HowItWorksCard.vue'
 import mixpanel from 'mixpanel-browser'
@@ -137,6 +139,16 @@ onMounted(() => {
     <!-- PM Earn Rate (lock multiplier breakdown) -->
     <div class="container mb-6">
       <PMEarnRateCard />
+    </div>
+
+    <!-- PM Upgrade Nudge -->
+    <div class="container mb-6">
+      <UpgradeNudge context="pm-earn-rate" />
+    </div>
+
+    <!-- You vs Next Tier (compact side-by-side comparison) -->
+    <div class="container mb-6">
+      <TierComparisonCard compact />
     </div>
 
     <!-- Tier Progression (compact Starbucks-style loyalty card) -->

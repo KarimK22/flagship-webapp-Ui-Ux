@@ -47,6 +47,9 @@
             <div class="container mt-6 mb-4">
               <HowItWorksCard :sections="wheelsExplainers" />
             </div>
+            <div class="container mb-4">
+              <UpgradeNudge context="wheels" />
+            </div>
             <WheelsOverview />
           </div>
           <div v-if="activeTab === 'asteroid'">
@@ -60,6 +63,9 @@
           <div v-if="activeTab === 'raffle'">
             <div class="container mt-6 mb-4">
               <HowItWorksCard :sections="rafflesExplainers" />
+            </div>
+            <div class="container mb-4">
+              <UpgradeNudge context="raffles" />
             </div>
             <RaffleTypeGrid class="mt-2" />
             <RafflesWrapper />
@@ -113,6 +119,7 @@ import RaffleTypeGrid from '@/components/rewards/raffles/RaffleTypeGrid.vue'
 import AsteroidContainer from '@/components/home-view/AsteroidContainer.vue'
 import HowItWorksCard from '@/components/ui/HowItWorksCard.vue'
 import type { HowItWorksSection } from '@/components/ui/HowItWorksCard.vue'
+import UpgradeNudge from '@/components/lingo-score/UpgradeNudge.vue'
 
 type TabValue =
   | 'raffle'
