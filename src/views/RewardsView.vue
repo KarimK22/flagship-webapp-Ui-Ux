@@ -45,6 +45,9 @@
         <div class="tabs-content">
           <div v-if="activeTab === 'wheels'">
             <WheelsOverview />
+            <div class="container mt-6">
+              <HowItWorksCard :sections="wheelsExplainers" />
+            </div>
           </div>
           <div v-if="activeTab === 'asteroid'">
             <div class="container mt-6">
@@ -57,6 +60,9 @@
           <div v-if="activeTab === 'raffle'">
             <RaffleTypeGrid class="mt-6" />
             <RafflesWrapper />
+            <div class="container mt-6">
+              <HowItWorksCard :sections="rafflesExplainers" />
+            </div>
           </div>
           <div v-if="activeTab === 'airdrop'">
             <AirdropsWrapper />
@@ -105,6 +111,8 @@ import TabLabelBadge from '@/components/rewards/TabLabelBadge.vue'
 import WheelsOverview from '@/components/rewards/WheelsOverview.vue'
 import RaffleTypeGrid from '@/components/rewards/raffles/RaffleTypeGrid.vue'
 import AsteroidContainer from '@/components/home-view/AsteroidContainer.vue'
+import HowItWorksCard from '@/components/ui/HowItWorksCard.vue'
+import type { HowItWorksSection } from '@/components/ui/HowItWorksCard.vue'
 
 type TabValue =
   | 'raffle'
@@ -139,6 +147,55 @@ const router = useRouter()
 const { showUnclaimedRaffleModal, unclaimedRaffle, hideWonRaffleModal, prizeTitle, prizeImage } = useUnclaimedRaffles()
 const { isConnected } = useGetMe()
 const { t } = useI18n()
+
+const wheelsExplainers = computed<HowItWorksSection[]>(() => [
+  {
+    id: 'wheels',
+    icon: '🎡',
+    title: t('howItWorks.rewards.wheels.title'),
+    items: [
+      t('howItWorks.rewards.wheels.item1'),
+      t('howItWorks.rewards.wheels.item2'),
+      t('howItWorks.rewards.wheels.item3'),
+    ],
+  },
+  {
+    id: 'spins',
+    icon: '🎯',
+    title: t('howItWorks.rewards.spins.title'),
+    items: [
+      t('howItWorks.rewards.spins.item1'),
+      t('howItWorks.rewards.spins.item2'),
+      t('howItWorks.rewards.spins.item3'),
+    ],
+  },
+])
+
+const rafflesExplainers = computed<HowItWorksSection[]>(() => [
+  {
+    id: 'raffles',
+    icon: '🎟️',
+    title: t('howItWorks.rewards.raffles.title'),
+    items: [
+      t('howItWorks.rewards.raffles.item1'),
+      t('howItWorks.rewards.raffles.item2'),
+      t('howItWorks.rewards.raffles.item3'),
+      t('howItWorks.rewards.raffles.item4'),
+    ],
+  },
+  {
+    id: 'raffle-types',
+    icon: '🏆',
+    title: t('howItWorks.rewards.raffleTypes.title'),
+    items: [
+      t('howItWorks.rewards.raffleTypes.item1'),
+      t('howItWorks.rewards.raffleTypes.item2'),
+      t('howItWorks.rewards.raffleTypes.item3'),
+      t('howItWorks.rewards.raffleTypes.item4'),
+      t('howItWorks.rewards.raffleTypes.item5'),
+    ],
+  },
+])
 
 const activeTab = ref<TabValue>('raffle')
 const tabRefs = ref<HTMLElement[]>([])

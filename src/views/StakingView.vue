@@ -11,6 +11,8 @@ import BuyLingoBanner from '@/components/staking-view/BuyLingoBanner.vue'
 import ClaimSummaryCard from '@/components/staking-view/ClaimSummaryCard.vue'
 import PMEarnRateCard from '@/components/staking-view/PMEarnRateCard.vue'
 import TierProgressionCard from '@/components/lingo-score/TierProgressionCard.vue'
+import HowItWorksCard from '@/components/ui/HowItWorksCard.vue'
+import type { HowItWorksSection } from '@/components/ui/HowItWorksCard.vue'
 import mixpanel from 'mixpanel-browser'
 import { computed, onMounted } from 'vue'
 import { useGetMe } from '@/composables/get-me'
@@ -29,6 +31,41 @@ const { isConnected } = useGetMe()
 const { tokenBalance } = useBalance()
 
 const showBuyBanner = computed(() => isConnected.value && tokenBalance.value === 0)
+
+const stakingExplainers = computed<HowItWorksSection[]>(() => [
+  {
+    id: 'power-miles',
+    icon: '⚡',
+    title: t('howItWorks.staking.powerMiles.title'),
+    items: [
+      t('howItWorks.staking.powerMiles.item1'),
+      t('howItWorks.staking.powerMiles.item2'),
+      t('howItWorks.staking.powerMiles.item3'),
+      t('howItWorks.staking.powerMiles.item4'),
+    ],
+  },
+  {
+    id: 'locking',
+    icon: '🔒',
+    title: t('howItWorks.staking.locking.title'),
+    items: [
+      t('howItWorks.staking.locking.item1'),
+      t('howItWorks.staking.locking.item2'),
+      t('howItWorks.staking.locking.item3'),
+      t('howItWorks.staking.locking.item4'),
+    ],
+  },
+  {
+    id: 'expiry-shield',
+    icon: '🛡️',
+    title: t('howItWorks.staking.expiryShield.title'),
+    items: [
+      t('howItWorks.staking.expiryShield.item1'),
+      t('howItWorks.staking.expiryShield.item2'),
+      t('howItWorks.staking.expiryShield.item3'),
+    ],
+  },
+])
 
 const goToClaimWizard = () => {
   const claimId = failedClaims.value[0].id
@@ -100,6 +137,11 @@ onMounted(() => {
     <!-- Tier Progression (compact Starbucks-style loyalty card) -->
     <div class="container mb-6">
       <TierProgressionCard compact />
+    </div>
+
+    <!-- How It Works — contextual education -->
+    <div class="container mb-6">
+      <HowItWorksCard :sections="stakingExplainers" />
     </div>
 
     <HoldingCards />

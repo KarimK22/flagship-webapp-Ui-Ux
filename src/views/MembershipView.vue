@@ -9,10 +9,48 @@ import { useGetMe } from '@/composables/get-me'
 import { useTranslation } from '@/composables/use-i18n'
 import discordIcon from '@/assets/icons/orange-discord.svg'
 import { useDiscord } from '@/composables/use-discord'
+import HowItWorksCard from '@/components/ui/HowItWorksCard.vue'
+import type { HowItWorksSection } from '@/components/ui/HowItWorksCard.vue'
+import { computed } from 'vue'
 
 const { isConnected } = useGetMe()
 const { isConnected: isDiscordConnected, joinDiscord } = useDiscord()
 const { t } = useTranslation()
+
+const membershipExplainers = computed<HowItWorksSection[]>(() => [
+  {
+    id: 'tiers',
+    icon: '🏅',
+    title: t('howItWorks.membership.tiers.title'),
+    items: [
+      t('howItWorks.membership.tiers.item1'),
+      t('howItWorks.membership.tiers.item2'),
+      t('howItWorks.membership.tiers.item3'),
+      t('howItWorks.membership.tiers.item4'),
+    ],
+  },
+  {
+    id: 'lingo-score',
+    icon: '📊',
+    title: t('howItWorks.membership.lingoScore.title'),
+    items: [
+      t('howItWorks.membership.lingoScore.item1'),
+      t('howItWorks.membership.lingoScore.item2'),
+      t('howItWorks.membership.lingoScore.item3'),
+      t('howItWorks.membership.lingoScore.item4'),
+    ],
+  },
+  {
+    id: 'hard-gates',
+    icon: '🚪',
+    title: t('howItWorks.membership.hardGates.title'),
+    items: [
+      t('howItWorks.membership.hardGates.item1'),
+      t('howItWorks.membership.hardGates.item2'),
+      t('howItWorks.membership.hardGates.item3'),
+    ],
+  },
+])
 </script>
 
 <template>
@@ -65,6 +103,11 @@ const { t } = useTranslation()
         {{ t('membership.exploreBenefits') }}
       </h2>
       <BenefitsTable />
+    </div>
+
+    <!-- How It Works — contextual education -->
+    <div class="container max-w-[1320px] mb-12">
+      <HowItWorksCard :sections="membershipExplainers" />
     </div>
   </div>
 </template>

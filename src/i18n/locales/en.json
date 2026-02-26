@@ -1856,5 +1856,80 @@
     "avgValue": "Avg. Value",
     "live": "Live",
     "recentWinners": "Recent Winners"
+  },
+  "howItWorks": {
+    "staking": {
+      "powerMiles": {
+        "title": "What are Power Miles?",
+        "item1": "Power Miles (PM) are the loyalty currency of Lingo — earned passively by staking LINGO tokens",
+        "item2": "Use PM to enter raffles, bid on exclusive items, and boost your rewards",
+        "item3": "Every $100 staked generates ~15,000 PM per month at base rate — lock longer to earn more",
+        "item4": "PM are generated hourly and accumulate in your balance automatically"
+      },
+      "locking": {
+        "title": "Why lock my tokens?",
+        "item1": "Locking multiplies your Power Miles earning rate — <strong>+60%</strong> for 3 months, <strong>+120%</strong> for 6 months, <strong>+180%</strong> for 12 months",
+        "item2": "Longer locks also qualify you for higher tiers (Elite requires 3mo, Legend requires 6mo)",
+        "item3": "Your tokens continue earning APY while locked — up to 45% with Element 6",
+        "item4": "When the lock expires, you can extend, re-lock at a different duration, or withdraw freely"
+      },
+      "expiryShield": {
+        "title": "What is Expiry Shield?",
+        "item1": "Expiry Shield protects a percentage of your PM from expiring at the end of each period",
+        "item2": "Higher tiers get more protection — Member 10%, Holder 25%, Elite 50%, Legend 75%",
+        "item3": "Explorer tier has no shield — all unused PM expire at the end of the period"
+      }
+    },
+    "rewards": {
+      "wheels": {
+        "title": "How do Wheels work?",
+        "item1": "Spin wheels to win instant prizes — PM, USDC, raffle entries, and exclusive items",
+        "item2": "Each tier unlocks access to higher-value wheels with better prizes",
+        "item3": "Wheel spins are granted weekly based on your tier — from 1 spin (Explorer) to 12 spins (Legend)"
+      },
+      "spins": {
+        "title": "How do I earn spins?",
+        "item1": "Your tier determines your weekly spins — higher tier = more spins per week",
+        "item2": "Bonus spins can be earned through tasks, referrals, and special promotions",
+        "item3": "Max spins per week (with bonuses): Explorer 4, Member 7, Holder 10, Elite 15, Legend 22"
+      },
+      "raffles": {
+        "title": "How do Raffles work?",
+        "item1": "Raffles let you win high-end prizes (luxury cars, Rolexes, iPhones) by spending Power Miles on entries",
+        "item2": "Each raffle runs for a set period — daily, weekly, or monthly — with transparent on-chain winner selection",
+        "item3": "Some raffles are free to enter (Starter), while others require PM or a minimum tier",
+        "item4": "Winners are selected using verifiable on-chain randomness — fully transparent and auditable"
+      },
+      "raffleTypes": {
+        "title": "What raffle types are there?",
+        "item1": "<strong>Starter Raffle</strong> — Free weekly draws open to everyone. No PM cost, no tier requirement",
+        "item2": "<strong>Open Raffle</strong> — For stakers with $100+. Spend PM for entries, more PM = more chances",
+        "item3": "<strong>Fair Draw</strong> — 1 ticket per eligible staker. Everyone has equal odds. Auto-entry",
+        "item4": "<strong>Tiered Raffle</strong> — Separate prize pools per tier (Bronze→Platinum). Higher tier = better prizes",
+        "item5": "<strong>Whale Exclusive</strong> — Legend-only raffles with the highest-value prizes"
+      }
+    },
+    "membership": {
+      "tiers": {
+        "title": "How do Tiers work?",
+        "item1": "There are 5 tiers: <strong>Explorer</strong> → <strong>Member</strong> → <strong>Holder</strong> → <strong>Elite</strong> → <strong>Legend</strong>",
+        "item2": "Your tier is determined by your LINGO Score, stake amount, and lock duration combined",
+        "item3": "Each tier unlocks more benefits: more spins, higher PM bonus, better raffles, and exclusive perks",
+        "item4": "~40% of users are Explorers, ~2% reach Legend — higher tiers mean bigger rewards"
+      },
+      "lingoScore": {
+        "title": "What is LINGO Score?",
+        "item1": "LINGO Score measures your overall engagement across 4 tracks: <strong>Stake</strong>, <strong>Play</strong>, <strong>Grow</strong>, and <strong>Trade</strong>",
+        "item2": "Max score is 4,000 — Stake contributes up to 2,000, Play up to 875, Grow up to 625, Trade up to 500",
+        "item3": "Score alone doesn't determine your tier — Elite and Legend also require minimum stake + lock duration",
+        "item4": "Increase your score by staking more, completing tasks, referring friends, and trading LINGO"
+      },
+      "hardGates": {
+        "title": "What are Hard Gates?",
+        "item1": "Elite requires a LINGO Score of 900+, at least $500 staked, and a 3-month minimum lock",
+        "item2": "Legend requires a LINGO Score of 1,500+, at least $1,000 staked, and a 6-month minimum lock",
+        "item3": "Explorer, Member, and Holder only need score + stake amount — no lock duration requirement"
+      }
+    }
   }
-} 
+}
