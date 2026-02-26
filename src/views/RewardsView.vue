@@ -46,10 +46,16 @@
           <div v-if="activeTab === 'wheels'">
             <WheelsOverview />
           </div>
+          <div v-if="activeTab === 'asteroid'">
+            <div class="container mt-6">
+              <AsteroidContainer />
+            </div>
+          </div>
           <div v-if="activeTab === 'tasks'">
             <TasksWrapper />
           </div>
           <div v-if="activeTab === 'raffle'">
+            <RaffleTypeGrid class="mt-6" />
             <RafflesWrapper />
           </div>
           <div v-if="activeTab === 'airdrop'">
@@ -97,6 +103,8 @@ import { useI18n } from 'vue-i18n'
 import TasksWrapper from '@/components/rewards/tasks/TasksWrapper.vue'
 import TabLabelBadge from '@/components/rewards/TabLabelBadge.vue'
 import WheelsOverview from '@/components/rewards/WheelsOverview.vue'
+import RaffleTypeGrid from '@/components/rewards/raffles/RaffleTypeGrid.vue'
+import AsteroidContainer from '@/components/home-view/AsteroidContainer.vue'
 
 type TabValue =
   | 'raffle'
@@ -104,6 +112,7 @@ type TabValue =
   | 'experiences'
   | 'tasks'
   | 'wheels'
+  | 'asteroid'
 
 const validTabs: TabValue[] = [
   'raffle',
@@ -111,11 +120,13 @@ const validTabs: TabValue[] = [
   'experiences',
   'tasks',
   'wheels',
+  'asteroid',
 ]
 
 const tabs = computed(() => {
   return [
     { value: 'wheels' as const, label: t('views.rewardsView.wheels'), badgeText: t('common.new') },
+    { value: 'asteroid' as const, label: t('views.rewardsView.asteroid') },
     { value: 'raffle' as const, label: t('views.rewardsView.raffles') },
     { value: 'tasks' as const, label: t('views.rewardsView.tasks'), badgeText: t('common.new') },
     { value: 'airdrop' as const, label: t('views.rewardsView.airdrops') },

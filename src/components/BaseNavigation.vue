@@ -20,7 +20,6 @@ const navigationItems = [
     href: lingoRoutePath[LingoRouteName.STAKING],
     label: 'navigation.staking',
   },
-  { name: LingoRouteName.CLAIM, href: lingoRoutePath[LingoRouteName.CLAIM], label: 'navigation.claim' },
   { name: LingoRouteName.REFERRALS, href: lingoRoutePath[LingoRouteName.REFERRALS], label: 'navigation.referrals' },
   { name: LingoRouteName.MEMBERSHIP, href: lingoRoutePath[LingoRouteName.MEMBERSHIP], label: 'navigation.membership' },
 ]

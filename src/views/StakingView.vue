@@ -8,6 +8,9 @@ import StakingTokens from '@/components/staking-view/StakingTokens.vue'
 import HoldingsTable from '@/components/staking-view/HoldingsTable.vue'
 import APYDetails from '@/components/staking-view/APYDetails.vue'
 import BuyLingoBanner from '@/components/staking-view/BuyLingoBanner.vue'
+import ClaimSummaryCard from '@/components/staking-view/ClaimSummaryCard.vue'
+import PMEarnRateCard from '@/components/staking-view/PMEarnRateCard.vue'
+import TierProgressionCard from '@/components/lingo-score/TierProgressionCard.vue'
 import mixpanel from 'mixpanel-browser'
 import { computed, onMounted } from 'vue'
 import { useGetMe } from '@/composables/get-me'
@@ -83,6 +86,21 @@ onMounted(() => {
     </Transition>
 
     <APYDetails />
+
+    <!-- Claim summary (merged from Claim nav) -->
+    <div class="container mb-6">
+      <ClaimSummaryCard />
+    </div>
+
+    <!-- PM Earn Rate (lock multiplier breakdown) -->
+    <div class="container mb-6">
+      <PMEarnRateCard />
+    </div>
+
+    <!-- Tier Progression (compact Starbucks-style loyalty card) -->
+    <div class="container mb-6">
+      <TierProgressionCard compact />
+    </div>
 
     <HoldingCards />
 

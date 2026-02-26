@@ -9,6 +9,14 @@
       @learn-more="scrollToHowItWorks"
     />
 
+    <!-- Weekly Tasks Bar -->
+    <WeeklyTasksBar
+      :tasks="weeklyTasks"
+      :completed-count="completedCount"
+      :total-count="totalCount"
+      @view-all="router.push('/rewards?tab=tasks')"
+    />
+
     <!-- Glow separator (purple/blue) -->
     <div class="relative w-full h-[200px] -my-16 pointer-events-none overflow-hidden">
       <div class="absolute top-1/2 left-1/4 -translate-y-1/2 w-[400px] h-[200px] rounded-full bg-[#C95CFF] opacity-[0.12] blur-[140px]" />
@@ -37,7 +45,7 @@
       <div class="max-w-5xl mx-auto">
         <StakingCard
           :apy="12"
-          tier="Gold"
+          :tier="currentTier.name"
           :staked-amount="4850"
         />
       </div>
@@ -87,8 +95,8 @@
       <div class="absolute top-1/2 right-1/3 -translate-y-1/2 w-[400px] h-[200px] rounded-full bg-[#FF7847] opacity-[0.08] blur-[140px]" />
     </div>
 
-    <!-- Staking Tiers: Visual tier comparison -->
-    <StakingTiers />
+    <!-- LINGO Score Tiers: 5-tier comparison -->
+    <NewTierCards />
 
     <!-- Divider -->
     <div class="w-full h-px bg-gradient-to-r from-transparent via-dark3 to-transparent" />
@@ -113,12 +121,17 @@ import RafflesSection from '@/components/new-home/RafflesSection.vue'
 import LiveWins from '@/components/new-home/LiveWins.vue'
 import TradingBoosts from '@/components/new-home/TradingBoosts.vue'
 import DreamRewardCard from '@/components/new-home/DreamRewardCard.vue'
-import StakingTiers from '@/components/new-home/StakingTiers.vue'
+import NewTierCards from '@/components/new-home/NewTierCards.vue'
+import WeeklyTasksBar from '@/components/new-home/WeeklyTasksBar.vue'
 import SocialProof from '@/components/new-home/SocialProof.vue'
 import HomeFooter from '@/components/new-home/HomeFooter.vue'
+import { useLingoScore } from '@/composables/use-lingo-score'
+import { useWeeklyTasks } from '@/composables/use-weekly-tasks'
 
 const router = useRouter()
 const howItWorksRef = ref<HTMLElement>()
+const { currentTier } = useLingoScore()
+const { tasks: weeklyTasks, completedCount, totalCount } = useWeeklyTasks()
 
 function handleStake() {
   router.push('/staking')

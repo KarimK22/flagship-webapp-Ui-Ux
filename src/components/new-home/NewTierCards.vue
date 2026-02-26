@@ -1,0 +1,160 @@
+<script setup lang="ts">
+import { TIER_DEFINITIONS } from '@/const/tiers'
+import GlowButton from '@/components/ui/button/GlowButton.vue'
+import { EButtonColor } from '@/types/shared/button'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+
+const tierStyles: Record<string, { hoverClass: string; glowClass: string; badgeBgClass: string; textClass: string; checkClass: string }> = {
+  explorer: {
+    hoverClass: 'hover:border-tier-explorer/40 hover:shadow-[inset_0_0_48px_color-mix(in_srgb,var(--color-tier-explorer)_15%,transparent)]',
+    glowClass: 'bg-tier-explorer/10',
+    badgeBgClass: 'bg-tier-explorer/10 border border-tier-explorer/20',
+    textClass: 'text-tier-explorer',
+    checkClass: 'text-tier-explorer',
+  },
+  member: {
+    hoverClass: 'hover:border-tier-member/40 hover:shadow-[inset_0_0_48px_color-mix(in_srgb,var(--color-tier-member)_15%,transparent)]',
+    glowClass: 'bg-tier-member/10',
+    badgeBgClass: 'bg-tier-member/10 border border-tier-member/20',
+    textClass: 'text-tier-member',
+    checkClass: 'text-tier-member',
+  },
+  holder: {
+    hoverClass: 'hover:border-tier-holder/40 hover:shadow-[inset_0_0_48px_color-mix(in_srgb,var(--color-tier-holder)_15%,transparent)]',
+    glowClass: 'bg-tier-holder/10',
+    badgeBgClass: 'bg-tier-holder/10 border border-tier-holder/20',
+    textClass: 'text-tier-holder',
+    checkClass: 'text-tier-holder',
+  },
+  elite: {
+    hoverClass: 'hover:border-tier-elite/40 hover:shadow-[inset_0_0_48px_color-mix(in_srgb,var(--color-tier-elite)_15%,transparent)]',
+    glowClass: 'bg-tier-elite/10',
+    badgeBgClass: 'bg-tier-elite/10 border border-tier-elite/20',
+    textClass: 'text-tier-elite',
+    checkClass: 'text-tier-elite',
+  },
+  legend: {
+    hoverClass: 'hover:border-tier-legend/60 hover:shadow-[inset_0_0_48px_color-mix(in_srgb,var(--color-tier-legend)_20%,transparent)]',
+    glowClass: 'bg-tier-legend/20',
+    badgeBgClass: 'bg-gradient-to-br from-tier-legend/20 to-[#FFD700]/20 border border-tier-legend/30',
+    textClass: 'text-tier-legend',
+    checkClass: 'text-tier-legend',
+  },
+}
+
+function getStyle(color: string) {
+  return tierStyles[color] ?? tierStyles.explorer
+}
+</script>
+
+<template>
+  <section class="px-6 md:px-16 lg:px-24 py-20">
+    <div class="max-w-6xl mx-auto">
+      <!-- Header -->
+      <h2 class="text-3xl md:text-4xl font-medium text-lavender text-center mb-4">
+        LINGO Score Tiers
+      </h2>
+      <p class="text-lavender/70 text-center text-lg mb-14 max-w-2xl mx-auto">
+        Your tier is based on your LINGO Score, stake amount, and lock duration
+      </p>
+
+      <!-- Tier cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 md:gap-4">
+        <div
+          v-for="tier in TIER_DEFINITIONS"
+          :key="tier.id"
+          class="relative border border-[color-mix(in_srgb,var(--color-purple-gray)_25%,transparent)] bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_srgb,var(--color-purple-gray)_35%,transparent)_0%,color-mix(in_srgb,var(--color-dark2)_90%,transparent)_55%,color-mix(in_srgb,var(--color-dark1)_90%,transparent)_100%)] shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-purple-gray)_15%,transparent)] rounded-2xl p-4 md:p-5 text-center overflow-hidden transition-[border-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5"
+          :class="getStyle(tier.color).hoverClass"
+        >
+          <!-- Glow effect -->
+          <div
+            class="absolute top-0 left-1/2 -translate-x-1/2 w-[100px] h-[50px] rounded-full blur-[40px] pointer-events-none"
+            :class="getStyle(tier.color).glowClass"
+          />
+
+          <!-- Score range badge -->
+          <div
+            class="relative inline-flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-2xl mb-3"
+            :class="getStyle(tier.color).badgeBgClass"
+          >
+            <span
+              class="text-xs md:text-sm font-bold leading-tight text-center"
+              :class="getStyle(tier.color).textClass"
+            >
+              {{ tier.scoreMin }}{{ tier.scoreMax === Infinity ? '+' : `–${tier.scoreMax}` }}
+            </span>
+          </div>
+
+          <!-- Tier name -->
+          <h3
+            class="text-base md:text-lg font-medium mb-1"
+            :class="getStyle(tier.color).textClass"
+          >
+            {{ tier.name }}
+          </h3>
+
+          <!-- Requirements -->
+          <div class="space-y-0.5 mb-3">
+            <p class="text-xs text-purple-gray">
+              <template v-if="tier.stakeMinUsd > 0">
+                Stake ${{ tier.stakeMinUsd }}+
+              </template>
+              <template v-else>
+                No stake required
+              </template>
+            </p>
+            <p
+              v-if="tier.lockMonthsMin > 0"
+              class="text-xs text-purple-gray"
+            >
+              {{ tier.lockMonthsMin }}mo lock required
+            </p>
+          </div>
+
+          <!-- User share -->
+          <p class="text-xs text-purple-gray/60 mb-3">
+            {{ tier.userShare }} of users
+          </p>
+
+          <!-- Benefits -->
+          <ul class="space-y-1.5 text-left">
+            <li
+              v-for="benefit in tier.benefits.slice(0, 3)"
+              :key="benefit"
+              class="flex items-start gap-1.5 text-xs text-lavender/70"
+            >
+              <svg
+                class="w-3.5 h-3.5 flex-shrink-0 mt-0.5"
+                :class="getStyle(tier.color).checkClass"
+                viewBox="0 0 16 16"
+                fill="none"
+              >
+                <path
+                  d="M4 8L7 11L12 5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>{{ benefit }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="text-center mt-12">
+        <GlowButton
+          :color="EButtonColor.BLUE"
+          class="!h-12 px-10"
+          @click="router.push('/staking')"
+        >
+          <span class="text-base font-bold">Start Staking Now</span>
+        </GlowButton>
+      </div>
+    </div>
+  </section>
+</template>

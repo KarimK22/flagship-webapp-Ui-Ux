@@ -63,6 +63,13 @@
 	--color-tier-gold: #FFBC70;
 	--color-tier-diamond: #F1E6FA;
 
+	/* New 5-tier system */
+	--color-tier-explorer: #7B8794;
+	--color-tier-member: #5EB851;
+	--color-tier-holder: #5858F5;
+	--color-tier-elite: #C95CFF;
+	--color-tier-legend: #FFBC70;
+
 	--text-4\.5xl: 2.5rem;
 	--text-5\.5xl: 56px;
 	--leading-tightest: 0.7;

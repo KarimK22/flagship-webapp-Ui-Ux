@@ -88,7 +88,7 @@ const winners = [
   {
     name: 'Alex M.',
     initials: 'AM',
-    tier: 'Gold',
+    tier: 'Legend',
     prize: 'Rolex Submariner',
     value: '$20,000',
     color: '#FFBC70',
@@ -97,20 +97,20 @@ const winners = [
   {
     name: 'Sarah K.',
     initials: 'SK',
-    tier: 'Silver',
+    tier: 'Member',
     prize: 'iPhone 16 Pro',
     value: '$1,199',
-    color: '#8A9AC2',
+    color: '#5EB851',
     quote: 'Won on my third week of staking. The daily spins make it so exciting.',
   },
   {
     name: 'CryptoWhale',
     initials: 'CW',
-    tier: 'Diamond',
+    tier: 'Elite',
     prize: 'Custom Gaming PC',
     value: '$3,500',
-    color: '#F1E6FA',
-    quote: 'Diamond tier multipliers are insane. Already won multiple prizes this month.',
+    color: '#C95CFF',
+    quote: 'Elite tier multipliers are insane. Already won multiple prizes this month.',
   },
 ]
 

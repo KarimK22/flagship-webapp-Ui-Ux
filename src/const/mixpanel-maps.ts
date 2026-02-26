@@ -52,6 +52,7 @@ export const rewardsEventsTabs = {
   staking: 'Staking',
   tasks: 'Tasks',
   wheels: 'Wheels',
+  asteroid: 'Asteroid',
 }
 
 export const shareOnXEventsContexts = {

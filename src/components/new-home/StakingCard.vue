@@ -114,11 +114,17 @@ const props = defineProps<{
 
 const tierClass = computed(() => {
   switch (props.tier.toLowerCase()) {
+    case 'explorer': return 'bg-transparent text-tier-explorer border border-tier-explorer/30'
+    case 'member': return 'bg-transparent text-tier-member border border-tier-member/30'
+    case 'holder': return 'bg-transparent text-tier-holder border border-tier-holder/30'
+    case 'elite': return 'bg-transparent text-tier-elite border border-tier-elite/30'
+    case 'legend': return 'bg-transparent text-tier-legend border border-tier-legend/30'
+    // Legacy fallback
     case 'gold': return 'bg-transparent text-tier-gold border border-tier-gold/30'
     case 'silver': return 'bg-transparent text-tier-silver border border-tier-silver/30'
     case 'diamond': return 'bg-transparent text-tier-diamond border border-tier-diamond/30'
     case 'bronze': return 'bg-transparent text-tier-bronze border border-tier-bronze/30'
-    default: return 'bg-transparent text-tier-gold border border-tier-gold/30'
+    default: return 'bg-transparent text-tier-explorer border border-tier-explorer/30'
   }
 })
 </script>

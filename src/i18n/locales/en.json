@@ -767,7 +767,9 @@
     "exploreBenefits": "Explore Your Benefits",
     "whale": "Whale",
     "benefitsTable": {
-      "powerMiles": "Power Miles",
+      "powerMiles": "Spins & Earnings",
+      "anyAmount": "Any amount",
+      "moLock": "mo lock",
       "normalStaker": {
         "title": "Normal\nStaker",
         "description": "Any amount staked"
@@ -781,16 +783,26 @@
         "description": "Staked for 6+ month"
       },
       "benefits": {
-        "earnPowerMiles": "Earn Power Miles for daily raffles",
+        "spinsPerWeek": "Spins per week",
+        "maxSpinsWithBonus": "Max spins (with bonus)",
+        "earnPowerMiles": "Earn Power Miles for raffles",
+        "pmBonusEarnings": "PM Bonus on earnings",
+        "expiryShield": "Expiry Shield",
         "bonusPowerMiles": "500 bonus Power Miles/week (+5 raffle tickets)",
         "powerMilesBoost": "Power Miles Boost: +10% bonus entries",
         "raffleAccess": "Raffle Access",
+        "starterRaffles": "Starter Raffles (free entry)",
+        "openFairDrawRaffles": "Open & Fair Draw Raffles",
+        "tieredRaffles": "Tiered Raffles",
+        "freeRaffleEntries": "Free Raffle Entries / month",
+        "wheelExclusiveRaffles": "Wheel Exclusive Raffles",
         "enterDailyRaffles": "Enter daily raffles for high-end prizes",
         "premiumRaffles": "Access to premium raffles",
         "whaleRaffles": "Whale-only raffles for luxury items",
         "airdropAccess": "Airdrop Access",
         "someAirdrops": "Some airdrops (via raffles)",
         "guaranteedAirdrops": "Guaranteed airdrop access",
+        "vipAirdropPool": "VIP-Only Airdrop Pool",
         "whaleAirdropPool": "10% Whale-Only Airdrop Pool",
         "element6Benefits": "Element 6 Benefits",
         "upTo45APY": "Up to 45% APY",
@@ -798,6 +810,8 @@
         "luxuryCarTicket": "1 ticket to Year-End Luxury Car Giveaway",
         "discordBenefits": "Discord Benefits",
         "exclusiveRole": "Exclusive role + channel",
+        "vipBadge": "VIP Badge in Discord",
+        "privateVipChannel": "Private VIP Channel",
         "whaleBadge": "Whale Badge in Discord",
         "privateChannel": "Private Whale Channel",
         "vipExclusives": "VIP Exclusives",
@@ -891,7 +905,22 @@
     },
     "stakingView": {
       "warningTitle": "Warning! Your last APY claiming transaction failed.",
-      "retry": "Retry"
+      "retry": "Retry",
+      "pmEarnRate": {
+        "title": "Power Miles Earn Rate",
+        "staked": "staked",
+        "currentDaily": "Current Daily",
+        "currentMonthly": "Current Monthly",
+        "day": "day",
+        "month": "month",
+        "lockMultipliers": "Lock Multiplier Breakdown",
+        "noLock": "No Lock",
+        "months": "{n} Months",
+        "base": "Base",
+        "current": "Current",
+        "upgradeMessage": "Lock for {months}+ months to earn {bonus} more Power Miles",
+        "stakeToStart": "Stake LINGO to start earning Power Miles"
+      }
     },
     "rewardsView": {
       "title": "Collect Your Rewards",
@@ -909,6 +938,7 @@
       "pulls": "Trading",
       "staking": "Staking",
       "tasks": "Tasks",
+      "asteroid": "Asteroid",
       "backToWheels": "Back to Wheels"
     },
     "bridge": {
@@ -1675,5 +1705,156 @@
       "flexibleStakingRate": "Flexible staking – 1 Power Mile per day for every 20 LINGO staked.",
       "fixedStakingRate": "Fixed staking (3, 6, or 12 months) – provides a power boost, allowing you to accumulate Power Miles faster."
     }
+  },
+  "tiers": {
+    "title": "LINGO Score Tiers",
+    "subtitle": "Your tier is based on your LINGO Score, stake amount, and lock duration",
+    "explorer": {
+      "name": "Explorer",
+      "description": "Just getting started",
+      "identity": "Free/airdrop users"
+    },
+    "member": {
+      "name": "Member",
+      "description": "In the game",
+      "identity": "Active participant"
+    },
+    "holder": {
+      "name": "Holder",
+      "description": "Committed staker",
+      "identity": "Status is real"
+    },
+    "elite": {
+      "name": "Elite",
+      "description": "High conviction",
+      "identity": "Power user"
+    },
+    "legend": {
+      "name": "Legend",
+      "description": "Inner circle",
+      "identity": "Everything unlocked"
+    },
+    "scoreRange": "Score: {min}–{max}",
+    "stakeRequired": "Stake: ${amount}+",
+    "lockRequired": "{months}mo lock",
+    "noLockRequired": "No lock",
+    "viewTierDetails": "View Tier Details"
+  },
+  "score": {
+    "title": "LINGO Score",
+    "totalScore": "Total Score",
+    "rollingAverage": "60-day rolling average",
+    "nextTier": "Next tier: {tier}",
+    "maxTier": "Max tier reached",
+    "pointsToGo": "{points} pts to go",
+    "tracks": {
+      "stake": "Stake",
+      "stakeDesc": "Stake more, lock longer",
+      "play": "Play",
+      "playDesc": "Show up, spin, complete tasks",
+      "grow": "Grow",
+      "growDesc": "Refer friends, stay loyal",
+      "trade": "Trade",
+      "tradeDesc": "Buy $LINGO, boost your score"
+    }
+  },
+  "tierProgression": {
+    "yourJourney": "Your Journey",
+    "levelUpSubtitle": "Level up to unlock exclusive rewards",
+    "lingoScore": "LINGO Score",
+    "pointsTo": "{points} points to {tier}",
+    "percentComplete": "You're {percent}% of the way there",
+    "maxTierReached": "You've reached the highest tier!",
+    "howToLevelUp": "How to Level Up",
+    "howToLevelUpSubtitle": "Actions you can take to reach {tier}",
+    "target": "Target",
+    "startEarning": "Start Earning Points",
+    "viewFullProgression": "View Full Progression",
+    "unlockWith": "Unlock with {tier}",
+    "missingOut": "Here's what you're missing out on",
+    "required": "Required",
+    "you": "YOU",
+    "actions": {
+      "stakeMore": "Stake ${amount} more",
+      "lockFor": "Lock for {months} months",
+      "increaseStake": "Increase your stake amount",
+      "useSpins": "Use all your weekly spins",
+      "referFriend": "Refer a friend to earn points",
+      "buyLingo": "Buy $LINGO on supported exchanges"
+    },
+    "benefits": {
+      "weeklySpins": "Weekly Spins",
+      "pmBonus": "PM Earnings Bonus",
+      "expiryShield": "Expiry Shield",
+      "raffleAccess": "Raffle Access",
+      "specialPerks": "Special Perks"
+    }
+  },
+  "raffleTypes": {
+    "sectionTitle": "Raffle Types",
+    "sectionSubtitle": "Five ways to win — from free draws to exclusive prizes",
+    "starter": {
+      "name": "Starter Raffle",
+      "description": "Open to everyone. Weekly draws.",
+      "eligibility": "Everyone"
+    },
+    "open": {
+      "name": "Open Raffle",
+      "description": "For stakers with $100+. Weekly draws.",
+      "eligibility": "$100+ stakers"
+    },
+    "fairDraw": {
+      "name": "Fair Draw",
+      "description": "1 ticket per staker. Equal odds.",
+      "eligibility": "$100+ stakers (auto)"
+    },
+    "tiered": {
+      "name": "Tiered Raffle",
+      "description": "Better tier = better prizes.",
+      "eligibility": "Member+"
+    },
+    "wheelExclusive": {
+      "name": "Wheel Exclusive",
+      "description": "Spin-only tickets. Can't buy with PM.",
+      "eligibility": "Wheel spinners"
+    },
+    "activeRaffles": "{count} active",
+    "enterNow": "Enter Now",
+    "viewDetails": "View Details",
+    "locked": "Locked",
+    "frequency": {
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "quarterly": "Quarterly"
+    }
+  },
+  "weeklyTasks": {
+    "title": "Weekly Tasks",
+    "progress": "{completed} of {total} completed",
+    "fullSetBonus": "+{bonus} pts full set bonus",
+    "resetsIn": "Resets {time}",
+    "viewAll": "View All Tasks",
+    "earnedPoints": "{points} pts earned"
+  },
+  "wheels": {
+    "spinsAvailable": "spins available",
+    "acrossAllWheels": "Across all wheels this period",
+    "unlocked": "Unlocked",
+    "bestAvgValue": "Best Avg",
+    "welcomeWheel": "Welcome Wheel",
+    "welcomeDesc": "Your entry-level wheel with PM rewards, USDC drops, and raffle entries",
+    "stakingRewardsWheel": "Staking Rewards Wheel",
+    "stakingRewardsDesc": "Tiered rewards that scale with your stake — Bronze through Diamond",
+    "vipWheel": "VIP Wheel",
+    "vipDesc": "Exclusive high-value prizes for top stakers — AirPods, vouchers, and more",
+    "lockStake3mo": "Stake $LINGO for 3+ months to unlock",
+    "lockStakeMore": "Stake more $LINGO to unlock tiered wheels",
+    "lockVip": "Become a VIP staker ($5,000+) to access",
+    "monthly": "Monthly",
+    "weekly": "Weekly",
+    "samplePrizes": "Sample Prizes",
+    "avgValue": "Avg. Value",
+    "live": "Live",
+    "recentWinners": "Recent Winners"
   }
 } 
