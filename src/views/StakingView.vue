@@ -124,6 +124,11 @@ onMounted(() => {
 
     <APYDetails />
 
+    <!-- How It Works — right after hero stats, before action cards -->
+    <div class="container mb-6">
+      <HowItWorksCard :sections="stakingExplainers" />
+    </div>
+
     <!-- Claim summary (merged from Claim nav) -->
     <div class="container mb-6">
       <ClaimSummaryCard />
@@ -137,11 +142,6 @@ onMounted(() => {
     <!-- Tier Progression (compact Starbucks-style loyalty card) -->
     <div class="container mb-6">
       <TierProgressionCard compact />
-    </div>
-
-    <!-- How It Works — contextual education -->
-    <div class="container mb-6">
-      <HowItWorksCard :sections="stakingExplainers" />
     </div>
 
     <HoldingCards />

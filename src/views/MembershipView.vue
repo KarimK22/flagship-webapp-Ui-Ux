@@ -64,6 +64,11 @@ const membershipExplainers = computed<HowItWorksSection[]>(() => [
       <LingoScoreDashboard v-if="isConnected" />
     </div>
 
+    <!-- How It Works — right after score, before progression details -->
+    <div class="container max-w-[1320px] mb-12">
+      <HowItWorksCard :sections="membershipExplainers" />
+    </div>
+
     <!-- Tier Progression (Starbucks-style loyalty program) -->
     <div
       v-if="isConnected"
@@ -103,11 +108,6 @@ const membershipExplainers = computed<HowItWorksSection[]>(() => [
         {{ t('membership.exploreBenefits') }}
       </h2>
       <BenefitsTable />
-    </div>
-
-    <!-- How It Works — contextual education -->
-    <div class="container max-w-[1320px] mb-12">
-      <HowItWorksCard :sections="membershipExplainers" />
     </div>
   </div>
 </template>
