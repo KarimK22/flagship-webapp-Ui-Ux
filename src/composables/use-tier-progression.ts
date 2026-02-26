@@ -1,6 +1,6 @@
 import { computed } from 'vue'
 import { useLingoScore } from '@/composables/use-lingo-score'
-import { TIER_DEFINITIONS, type TierDefinition } from '@/const/tiers'
+import { TIER_DEFINITIONS } from '@/const/tiers'
 import { ScoreTrack, SCORE_TRACKS } from '@/types/lingo-score'
 
 export interface UpgradeAction {

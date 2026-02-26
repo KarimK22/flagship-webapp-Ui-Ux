@@ -8,7 +8,7 @@ import GlowButton from '@/components/ui/button/GlowButton.vue'
 import { EButtonColor } from '@/types/shared/button'
 import { useRouter } from 'vue-router'
 
-const props = defineProps<{
+defineProps<{
   compact?: boolean
 }>()
 
@@ -24,7 +24,6 @@ const {
   hardGateBlockers,
   missingBenefits,
   progressionSummary,
-  stakeUsd,
 } = useTierProgression()
 
 function goToStaking() {

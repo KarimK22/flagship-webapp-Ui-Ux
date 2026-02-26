@@ -9,7 +9,12 @@ import { formatNumberToUS } from '@/composables/helpers'
 
 const { t } = useI18n()
 const { isConnected } = useGetMe()
-const { currentDailyPowerMileGeneration, totalStakedLingo, hasStakes, myStakesList } = useStakes()
+const { totalStakedLingo, hasStakes, myStakesList } = useStakes()
+
+// Compute daily PM locally (same logic as stakes composable, but it's not exported)
+const currentDailyPowerMileGeneration = computed(() => {
+  return myStakesList.value.reduce((acc, stake) => acc + Number(stake.dailyPowerWithBoost), 0)
+})
 const { lockConfig } = useConfig()
 
 // Demo mode toggle — forces card visible with mock data

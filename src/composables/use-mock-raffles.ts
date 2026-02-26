@@ -1,5 +1,5 @@
 import { ref, computed } from 'vue'
-import { RaffleType, RAFFLE_TYPE_DEFINITIONS, type RaffleTypeDefinition } from '@/types/raffle-types'
+import { RaffleType, RAFFLE_TYPE_DEFINITIONS } from '@/types/raffle-types'
 
 export interface MockTypedRaffle {
   id: string

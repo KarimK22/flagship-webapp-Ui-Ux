@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { RaffleTypeDefinition } from '@/types/raffle-types'
 
-const props = defineProps<{
+defineProps<{
   definition: RaffleTypeDefinition
   activeCount: number
   isEligible: boolean
