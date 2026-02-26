@@ -51,41 +51,36 @@ const nextTierGains = computed(() => {
   return gains
 })
 
-const tierStyles: Record<string, { hoverClass: string; glowClass: string; badgeBgClass: string; textClass: string; checkClass: string }> = {
+const tierStyles: Record<string, { hoverClass: string; glowClass: string; badgeBgClass: string; textClass: string }> = {
   explorer: {
     hoverClass: 'hover:border-tier-explorer/40 hover:shadow-[inset_0_0_48px_color-mix(in_srgb,var(--color-tier-explorer)_15%,transparent)]',
     glowClass: 'bg-tier-explorer/10',
     badgeBgClass: 'bg-tier-explorer/10 border border-tier-explorer/20',
     textClass: 'text-tier-explorer',
-    checkClass: 'text-tier-explorer',
   },
   member: {
     hoverClass: 'hover:border-tier-member/40 hover:shadow-[inset_0_0_48px_color-mix(in_srgb,var(--color-tier-member)_15%,transparent)]',
     glowClass: 'bg-tier-member/10',
     badgeBgClass: 'bg-tier-member/10 border border-tier-member/20',
     textClass: 'text-tier-member',
-    checkClass: 'text-tier-member',
   },
   holder: {
     hoverClass: 'hover:border-tier-holder/40 hover:shadow-[inset_0_0_48px_color-mix(in_srgb,var(--color-tier-holder)_15%,transparent)]',
     glowClass: 'bg-tier-holder/10',
     badgeBgClass: 'bg-tier-holder/10 border border-tier-holder/20',
     textClass: 'text-tier-holder',
-    checkClass: 'text-tier-holder',
   },
   elite: {
     hoverClass: 'hover:border-tier-elite/40 hover:shadow-[inset_0_0_48px_color-mix(in_srgb,var(--color-tier-elite)_15%,transparent)]',
     glowClass: 'bg-tier-elite/10',
     badgeBgClass: 'bg-tier-elite/10 border border-tier-elite/20',
     textClass: 'text-tier-elite',
-    checkClass: 'text-tier-elite',
   },
   legend: {
     hoverClass: 'hover:border-tier-legend/60 hover:shadow-[inset_0_0_48px_color-mix(in_srgb,var(--color-tier-legend)_20%,transparent)]',
     glowClass: 'bg-tier-legend/20',
     badgeBgClass: 'bg-gradient-to-br from-tier-legend/20 to-[#FFD700]/20 border border-tier-legend/30',
     textClass: 'text-tier-legend',
-    checkClass: 'text-tier-legend',
   },
 }
 
@@ -182,7 +177,7 @@ function getStyle(color: string) {
           </div>
 
           <!-- Social proof: member count -->
-          <p class="text-xs text-purple-gray/60 mb-3">
+          <p class="text-xs text-purple-gray/60 mb-1">
             <template v-if="isAuthenticated">
               Join {{ getMemberCount(tier) }} stakers
             </template>
@@ -191,30 +186,46 @@ function getStyle(color: string) {
             </template>
           </p>
 
-          <!-- Benefits -->
-          <ul class="space-y-1.5 text-left">
-            <li
-              v-for="benefit in tier.benefits.slice(0, 3)"
-              :key="benefit"
-              class="flex items-start gap-1.5 text-xs text-lavender/70"
+          <!-- Identity tagline -->
+          <p class="text-[10px] text-purple-gray/40 italic mb-3">
+            {{ tier.identity }}
+          </p>
+
+          <!-- Headline stats -->
+          <div class="flex flex-wrap justify-center gap-1.5">
+            <span
+              class="text-[10px] font-semibold px-2 py-0.5 rounded-full"
+              :style="{
+                backgroundColor: `${tier.hexColor}12`,
+                color: tier.hexColor,
+                border: `1px solid ${tier.hexColor}20`,
+              }"
             >
-              <svg
-                class="w-3.5 h-3.5 flex-shrink-0 mt-0.5"
-                :class="getStyle(tier.color).checkClass"
-                viewBox="0 0 16 16"
-                fill="none"
-              >
-                <path
-                  d="M4 8L7 11L12 5"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-              <span>{{ benefit }}</span>
-            </li>
-          </ul>
+              🎰 {{ tier.spinsPerWeek }} spins/wk
+            </span>
+            <span
+              v-if="tier.pmBonus !== '-'"
+              class="text-[10px] font-semibold px-2 py-0.5 rounded-full"
+              :style="{
+                backgroundColor: `${tier.hexColor}12`,
+                color: tier.hexColor,
+                border: `1px solid ${tier.hexColor}20`,
+              }"
+            >
+              ⚡ {{ tier.pmBonus }} PM
+            </span>
+            <span
+              v-if="tier.expiryShield !== '-'"
+              class="text-[10px] font-semibold px-2 py-0.5 rounded-full"
+              :style="{
+                backgroundColor: `${tier.hexColor}12`,
+                color: tier.hexColor,
+                border: `1px solid ${tier.hexColor}20`,
+              }"
+            >
+              🛡️ {{ tier.expiryShield }} shield
+            </span>
+          </div>
 
           <!-- Incremental gains callout for next tier -->
           <div
