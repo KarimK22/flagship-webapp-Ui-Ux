@@ -7,7 +7,7 @@
         {{ t('views.rewardsView.title') }}
       </h1>
       <div class="flex gap-1">
-        <BadgesWidget v-if="isConnected" />
+        <BadgesWidget v-if="isConnected || isDemoMode" />
       </div>
     </div>
     <div class="mb-20">
@@ -122,6 +122,7 @@ import AirdropCardModal from '@/components/rewards/airdrops/AirdropCardModal.vue
 import AirdropsFinishedModal from '@/components/rewards/airdrops/AirdropsFinishedModal.vue'
 import AirdropClaimCardModal from '@/components/rewards/airdrops/AirdropClaimCardModal.vue'
 import { useGetMe } from '@/composables/get-me'
+import { useDemoMode } from '@/composables/use-demo-mode'
 import NotificationsBar from '@/components/NotificationsBar.vue'
 import { useUnclaimedRaffles } from '@/composables/unclaimed-raffles'
 import { useI18n } from 'vue-i18n'
@@ -170,6 +171,7 @@ const route = useRoute()
 const router = useRouter()
 const { showUnclaimedRaffleModal, unclaimedRaffle, hideWonRaffleModal, prizeTitle, prizeImage } = useUnclaimedRaffles()
 const { isConnected } = useGetMe()
+const { isDemoMode } = useDemoMode()
 const { t } = useI18n()
 const { currentTier, pointsToNextTier } = useTierProgression()
 

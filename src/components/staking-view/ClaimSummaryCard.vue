@@ -1,20 +1,21 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import GlowButton from '@/components/ui/button/GlowButton.vue'
 import { EButtonColor } from '@/types/shared/button'
 import { LingoRouteName } from '@/router/routes'
 import { useBalance } from '@/composables/contracts/balance'
+import { useDemoMode } from '@/composables/use-demo-mode'
 
 const router = useRouter()
 const { totalClaimableBalance } = useBalance()
+const { isDemoMode } = useDemoMode()
 
-// Demo mode toggle — forces card visible with mock amount
-const demoMode = ref(false)
+// Demo constants — used when global demo mode is active
 const DEMO_AMOUNT = 1250
 
 const claimableAmount = computed(() => {
-  if (demoMode.value) return DEMO_AMOUNT
+  if (isDemoMode.value) return DEMO_AMOUNT
   return totalClaimableBalance.value
 })
 
@@ -32,30 +33,10 @@ const formattedAmount = computed(() => {
 function goToClaim() {
   router.push({ name: LingoRouteName.CLAIM })
 }
-
-function toggleDemo() {
-  demoMode.value = !demoMode.value
-}
 </script>
 
 <template>
-  <!-- Demo toggle (dev only — remove before production) -->
-  <button
-    class="mb-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider transition-colors duration-200 cursor-pointer"
-    :class="demoMode
-      ? 'bg-[#5EB851]/15 text-[#5EB851] border border-[#5EB851]/25'
-      : 'bg-dark3/50 text-purple-gray/60 border border-dark3 hover:text-purple-gray'"
-    type="button"
-    @click="toggleDemo"
-  >
-    <div
-      class="w-1.5 h-1.5 rounded-full"
-      :class="demoMode ? 'bg-[#5EB851]' : 'bg-purple-gray/40'"
-    />
-    {{ demoMode ? 'Demo ON' : 'Demo claim' }}
-  </button>
-
-  <!-- Claim card — only visible when there's something to claim -->
+  <!-- Claim card — only visible when there's something to claim or demo mode -->
   <Transition
     enter-active-class="transition-all duration-500 ease-out"
     leave-active-class="transition-all duration-300 ease-in"

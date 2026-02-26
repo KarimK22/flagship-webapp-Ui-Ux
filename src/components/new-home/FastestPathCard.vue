@@ -3,10 +3,12 @@ import { computed } from 'vue'
 import { useTierProgression } from '@/composables/use-tier-progression'
 import { useWeeklyTasks } from '@/composables/use-weekly-tasks'
 import { useGetMe } from '@/composables/get-me'
+import { useDemoMode } from '@/composables/use-demo-mode'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
 const { accountAddress } = useGetMe()
+const { isDemoMode } = useDemoMode()
 
 const {
   nextTier,
@@ -37,7 +39,7 @@ const countdown = computed(() => {
 
 <template>
   <section
-    v-if="accountAddress && nextTier"
+    v-if="(accountAddress || isDemoMode) && nextTier"
     class="px-6 md:px-16 lg:px-24 py-4"
   >
     <div class="max-w-5xl mx-auto">

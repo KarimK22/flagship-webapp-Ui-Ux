@@ -22,6 +22,7 @@
       <FreePowerMilesPromoModal />
       <FirstStakeModal v-model="shouldShowFirstStakeModal" />
     </BaseLayout>
+    <DemoToggle />
   </div>
   <VueQueryDevtools />
 </template>
@@ -52,6 +53,7 @@ import { useClickIdPostback } from './composables/use-click-id-postback'
 import FreePowerMilesPromoModal from '@/components/upsell/FreePowerMilesPromoModal.vue'
 import FirstStakeModal from './components/FirstStakeModal.vue'
 import { useFirstStakeModal } from './composables/use-first-stake-modal'
+import DemoToggle from './components/dev/DemoToggle.vue'
 
 startMixpanel()
 useWalletEvents()

@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
 import { useStakes } from '@/composables/contracts/stakes'
 import { useConfig } from '@/composables/config'
 import { useGetMe } from '@/composables/get-me'
+import { useDemoMode } from '@/composables/use-demo-mode'
 import { LOCK_DURATION_ID } from '@/types/staking'
 import { useI18n } from 'vue-i18n'
 import { formatNumberToUS } from '@/composables/helpers'
@@ -10,6 +11,7 @@ import { useTierProgression } from '@/composables/use-tier-progression'
 
 const { t } = useI18n()
 const { isConnected } = useGetMe()
+const { isDemoMode } = useDemoMode()
 const { totalStakedLingo, hasStakes, myStakesList } = useStakes()
 const { nextTier, lockMonths } = useTierProgression()
 
@@ -19,8 +21,7 @@ const currentDailyPowerMileGeneration = computed(() => {
 })
 const { lockConfig } = useConfig()
 
-// Demo mode toggle — forces card visible with mock data
-const demoMode = ref(false)
+// Demo constants — used when global demo mode is active
 const DEMO_DAILY = 4125
 const DEMO_STAKED = 2500
 
@@ -62,7 +63,7 @@ const lockDurations = computed(() => {
 
 // Find user's longest active lock duration
 const currentLockId = computed(() => {
-  if (demoMode.value) return LOCK_DURATION_ID.THREE_MONTHS
+  if (isDemoMode.value) return LOCK_DURATION_ID.THREE_MONTHS
 
   if (!myStakesList.value?.length) return LOCK_DURATION_ID.NO_LOCK
 
@@ -83,7 +84,7 @@ const currentLockId = computed(() => {
 })
 
 const dailyPM = computed(() => {
-  if (demoMode.value) return DEMO_DAILY
+  if (isDemoMode.value) return DEMO_DAILY
   return currentDailyPowerMileGeneration.value
 })
 
@@ -92,12 +93,12 @@ const monthlyPM = computed(() => {
 })
 
 const stakedAmount = computed(() => {
-  if (demoMode.value) return DEMO_STAKED
+  if (isDemoMode.value) return DEMO_STAKED
   return totalStakedLingo.value
 })
 
 const showCard = computed(() => {
-  return demoMode.value || (isConnected.value && hasStakes.value)
+  return isDemoMode.value || (isConnected.value && hasStakes.value)
 })
 
 // For the multiplier bar widths — normalize relative to max boost
@@ -148,29 +149,10 @@ const tierLockContext = computed(() => {
   }
 })
 
-function toggleDemo() {
-  demoMode.value = !demoMode.value
-}
 </script>
 
 <template>
-  <!-- Demo toggle (dev only — remove before production) -->
-  <button
-    class="mb-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider transition-colors duration-200 cursor-pointer"
-    :class="demoMode
-      ? 'bg-[#C95CFF]/15 text-[#C95CFF] border border-[#C95CFF]/25'
-      : 'bg-dark3/50 text-purple-gray/60 border border-dark3 hover:text-purple-gray'"
-    type="button"
-    @click="toggleDemo"
-  >
-    <div
-      class="w-1.5 h-1.5 rounded-full"
-      :class="demoMode ? 'bg-[#C95CFF]' : 'bg-purple-gray/40'"
-    />
-    {{ demoMode ? 'Demo ON' : 'Demo PM rate' }}
-  </button>
-
-  <!-- PM Earn Rate card — only visible when user has stakes -->
+  <!-- PM Earn Rate card — only visible when user has stakes or demo mode -->
   <Transition
     enter-active-class="transition-all duration-500 ease-out"
     leave-active-class="transition-all duration-300 ease-in"

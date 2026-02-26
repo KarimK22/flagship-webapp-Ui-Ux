@@ -7,12 +7,14 @@ import { EButtonColor } from '@/types/shared/button'
 import { useRouter } from 'vue-router'
 import { useTierProgression } from '@/composables/use-tier-progression'
 import { useGetMe } from '@/composables/get-me'
+import { useDemoMode } from '@/composables/use-demo-mode'
 
 const router = useRouter()
 const { accountAddress } = useGetMe()
+const { isDemoMode } = useDemoMode()
 const { currentTier, nextTier, pointsToNextTier } = useTierProgression()
 
-const isAuthenticated = computed(() => !!accountAddress.value)
+const isAuthenticated = computed(() => !!accountAddress.value || isDemoMode.value)
 
 function isCurrentTier(tier: TierDefinition): boolean {
   return isAuthenticated.value && tier.id === currentTier.value.id

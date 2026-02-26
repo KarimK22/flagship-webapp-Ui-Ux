@@ -7,6 +7,7 @@ import TierProgressionCard from '@/components/lingo-score/TierProgressionCard.vu
 import TierComparisonCard from '@/components/lingo-score/TierComparisonCard.vue'
 import NewTierCards from '@/components/new-home/NewTierCards.vue'
 import { useGetMe } from '@/composables/get-me'
+import { useDemoMode } from '@/composables/use-demo-mode'
 import { useTranslation } from '@/composables/use-i18n'
 import discordIcon from '@/assets/icons/orange-discord.svg'
 import { useDiscord } from '@/composables/use-discord'
@@ -15,6 +16,7 @@ import type { HowItWorksSection } from '@/components/ui/HowItWorksCard.vue'
 import { computed } from 'vue'
 
 const { isConnected } = useGetMe()
+const { isDemoMode } = useDemoMode()
 const { isConnected: isDiscordConnected, joinDiscord } = useDiscord()
 const { t } = useTranslation()
 
@@ -57,17 +59,17 @@ const membershipExplainers = computed<HowItWorksSection[]>(() => [
 <template>
   <div class="mb-8 mt-4 md:mt-[88px]">
     <PageHero
-      v-if="isConnected"
+      v-if="isConnected || isDemoMode"
     />
 
     <!-- LINGO Score Dashboard -->
     <div class="container max-w-[1320px] mb-12">
-      <LingoScoreDashboard v-if="isConnected" />
+      <LingoScoreDashboard v-if="isConnected || isDemoMode" />
     </div>
 
     <!-- You vs Next Tier — side-by-side comparison -->
     <div
-      v-if="isConnected"
+      v-if="isConnected || isDemoMode"
       class="container max-w-[1320px] mb-12"
     >
       <TierComparisonCard />
@@ -80,7 +82,7 @@ const membershipExplainers = computed<HowItWorksSection[]>(() => [
 
     <!-- Tier Progression (Starbucks-style loyalty program) -->
     <div
-      v-if="isConnected"
+      v-if="isConnected || isDemoMode"
       class="container max-w-[1320px] mb-12"
     >
       <TierProgressionCard />
@@ -89,7 +91,7 @@ const membershipExplainers = computed<HowItWorksSection[]>(() => [
     <!-- Discord CTA -->
     <div class="container max-w-[1320px] mb-12">
       <div
-        v-if="!isDiscordConnected && isConnected"
+        v-if="!isDiscordConnected && (isConnected || isDemoMode)"
         class="flex flex-col items-center justify-center gap-4 mb-16"
       >
         <h3 class="text-[24px] md:text-[32px] text-lavender tracking-[-1.28px] leading-6 md:leading-8 text-center">
