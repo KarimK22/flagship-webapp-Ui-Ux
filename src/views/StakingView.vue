@@ -125,11 +125,6 @@ onMounted(() => {
 
     <APYDetails />
 
-    <!-- How It Works — right after hero stats, before action cards -->
-    <div class="container mb-6">
-      <HowItWorksCard :sections="stakingExplainers" />
-    </div>
-
     <!-- Claim summary (merged from Claim nav) -->
     <div class="container mb-6">
       <ClaimSummaryCard />
@@ -160,5 +155,10 @@ onMounted(() => {
 
     <!-- holding history -->
     <HoldingActivities />
+
+    <!-- How It Works — bottom of page -->
+    <div class="container mt-8 mb-6">
+      <HowItWorksCard :sections="stakingExplainers" />
+    </div>
   </div>
 </template>

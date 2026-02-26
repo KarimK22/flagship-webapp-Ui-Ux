@@ -50,13 +50,13 @@
 
         <div class="tabs-content">
           <div v-if="activeTab === 'wheels'">
-            <div class="container mt-6 mb-4">
-              <HowItWorksCard :sections="wheelsExplainers" />
-            </div>
-            <div class="container mb-4">
+            <div class="container mt-4 mb-4">
               <UpgradeNudge context="wheels" />
             </div>
             <WheelsOverview />
+            <div class="container mt-8">
+              <HowItWorksCard :sections="wheelsExplainers" />
+            </div>
           </div>
           <div v-if="activeTab === 'asteroid'">
             <div class="container mt-6">
@@ -67,14 +67,14 @@
             <TasksWrapper />
           </div>
           <div v-if="activeTab === 'raffle'">
-            <div class="container mt-6 mb-4">
-              <HowItWorksCard :sections="rafflesExplainers" />
-            </div>
-            <div class="container mb-4">
+            <div class="container mb-4 mt-4">
               <UpgradeNudge context="raffles" />
             </div>
             <RaffleTypeGrid class="mt-2" />
             <RafflesWrapper />
+            <div class="container mt-8">
+              <HowItWorksCard :sections="rafflesExplainers" />
+            </div>
           </div>
           <div v-if="activeTab === 'airdrop'">
             <AirdropsWrapper />
