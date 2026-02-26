@@ -11,6 +11,10 @@ defineProps<{
   lockReason?: string
   frequency: string
   tierLabel?: string
+  currentSpinsPerWeek?: number
+  nextTierSpinsPerWeek?: number
+  nextTierName?: string
+  nextTierColor?: string
 }>()
 
 defineEmits<{
@@ -58,9 +62,16 @@ defineEmits<{
       class="absolute inset-0 z-10 flex items-center justify-center bg-dark1/30 backdrop-blur-[1px] rounded-2xl"
     >
       <div class="flex flex-col items-center gap-2 text-center px-4">
-        <div class="w-10 h-10 rounded-full bg-dark3/80 border border-purple-gray/20 flex items-center justify-center">
+        <div
+          class="w-10 h-10 rounded-full flex items-center justify-center"
+          :style="{
+            backgroundColor: nextTierColor ? `${nextTierColor}15` : 'var(--color-dark3)',
+            border: nextTierColor ? `1px solid ${nextTierColor}30` : '1px solid var(--color-purple-gray-20)',
+          }"
+        >
           <svg
-            class="w-5 h-5 text-purple-gray"
+            class="w-5 h-5"
+            :style="{ color: nextTierColor || 'var(--color-purple-gray)' }"
             viewBox="0 0 20 20"
             fill="none"
           >
@@ -83,6 +94,13 @@ defineEmits<{
         </div>
         <span class="text-xs font-medium text-purple-gray max-w-[180px]">
           {{ lockReason }}
+        </span>
+        <span
+          v-if="nextTierName"
+          class="text-[10px] font-semibold"
+          :style="{ color: nextTierColor || 'var(--color-purple-gray)' }"
+        >
+          Requires {{ nextTierName }} &rarr;
         </span>
       </div>
     </div>
@@ -166,6 +184,31 @@ defineEmits<{
             >{{ prize.value }}</span>
           </div>
         </div>
+      </div>
+
+      <!-- "What You're Missing" tier comparison callout -->
+      <div
+        v-if="!isLocked && nextTierSpinsPerWeek && nextTierName && currentSpinsPerWeek !== undefined && nextTierSpinsPerWeek > currentSpinsPerWeek"
+        class="mb-4 flex items-center gap-2 px-3 py-2 rounded-lg"
+        :style="{
+          backgroundColor: `${nextTierColor || '#C95CFF'}08`,
+          border: `1px solid ${nextTierColor || '#C95CFF'}15`,
+        }"
+      >
+        <span class="text-xs">🎡</span>
+        <p class="text-[11px] text-lavender/80 flex-1">
+          <span
+            class="font-semibold"
+            :style="{ color: nextTierColor || '#C95CFF' }"
+          >{{ nextTierName }}</span>
+          gets
+          <span
+            class="font-bold"
+            :style="{ color: nextTierColor || '#C95CFF' }"
+          >{{ nextTierSpinsPerWeek }}</span>
+          spins vs your
+          <span class="font-semibold text-lavender">{{ currentSpinsPerWeek }}</span>
+        </p>
       </div>
 
       <!-- Bottom row: Expected value + CTA arrow -->

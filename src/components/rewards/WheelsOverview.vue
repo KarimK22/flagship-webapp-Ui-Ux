@@ -85,6 +85,10 @@
           :lock-reason="card.lockReason"
           :frequency="card.frequency"
           :tier-label="card.tierLabel"
+          :current-spins-per-week="currentTier.spinsPerWeek"
+          :next-tier-spins-per-week="nextTier?.spinsPerWeek"
+          :next-tier-name="nextTier?.name"
+          :next-tier-color="nextTier?.hexColor"
           @click="goToWheel(card.value)"
         />
       </div>
@@ -133,6 +137,7 @@ import TieredStakingWheels from '@/components/rewards/TieredStakingWheels.vue'
 import WheelOverviewCard from '@/components/rewards/wheel/WheelOverviewCard.vue'
 import RecentWinnersTicker from '@/components/rewards/wheel/RecentWinnersTicker.vue'
 import { useGetMe } from '@/composables/get-me'
+import { useTierProgression } from '@/composables/use-tier-progression'
 
 type WheelValue = 'whale' | 'staking' | 'tiered'
 
@@ -140,6 +145,7 @@ const route = useRoute()
 const router = useRouter()
 const { t } = useI18n()
 const { isConnected } = useGetMe()
+const { currentTier, nextTier } = useTierProgression()
 
 const activeWheel = computed<WheelValue | null>(() => {
   const wheel = route.query.wheel

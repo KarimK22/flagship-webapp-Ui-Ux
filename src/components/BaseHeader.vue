@@ -84,6 +84,7 @@
         </div>
       </div>
     </div>
+    <PersistentTierBar />
   </header>
 </template>
 
@@ -109,6 +110,7 @@ import { HomeVariants, showLearnMoreWheel, useDynamicHome } from '@/composables/
 import { useTranslation } from '@/composables/use-i18n'
 import mixpanel from 'mixpanel-browser'
 import MiniAppBanner from './upsell/MiniAppBanner.vue'
+import PersistentTierBar from './lingo-score/PersistentTierBar.vue'
 
 const { t } = useTranslation()
 

@@ -36,8 +36,22 @@
         </div>
         <!-- Prize & User -->
         <div class="flex-1 min-w-0">
-          <p class="text-sm font-semibold text-lavender truncate">{{ win.prize }}</p>
-          <p class="text-xs text-purple-gray">{{ win.user }}</p>
+          <div class="flex items-center gap-2">
+            <p class="text-sm font-semibold text-lavender truncate">{{ win.prize }}</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <p class="text-xs text-purple-gray">{{ win.user }}</p>
+            <!-- Inline tier badge -->
+            <span
+              v-if="win.tier"
+              class="text-[9px] font-bold px-1.5 py-0.5 rounded-full"
+              :style="{
+                color: win.tierColor || '#7B8794',
+                backgroundColor: `${win.tierColor || '#7B8794'}15`,
+                border: `1px solid ${win.tierColor || '#7B8794'}25`,
+              }"
+            >{{ win.tier }}</span>
+          </div>
         </div>
         <!-- Time -->
         <span class="text-xs text-purple-gray flex-shrink-0">{{ win.time }}</span>
@@ -53,6 +67,8 @@ defineProps<{
     user: string
     time: string
     color: string
+    tier?: string
+    tierColor?: string
   }>
 }>()
 </script>

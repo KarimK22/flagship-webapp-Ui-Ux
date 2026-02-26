@@ -10,7 +10,7 @@
         <div class="flex-1 min-w-0">
           <div class="flex items-center gap-2 mb-2">
             <span class="text-sm text-purple-gray font-medium">Dream Reward</span>
-            <span class="text-sm text-tier-gold font-semibold">·</span>
+            <span class="text-sm text-tier-gold font-semibold">&middot;</span>
             <span class="text-sm text-tier-gold font-bold">${{ value.toLocaleString() }}</span>
           </div>
           <h3 class="text-2xl md:text-3xl font-medium text-lavender leading-tight">
@@ -21,6 +21,29 @@
             <span class="text-sm text-purple-gray">Drawing in</span>
             <span class="bg-dark3 border border-[color-mix(in_srgb,var(--color-dark3)_80%,transparent)] rounded-lg px-3 py-1 text-sm text-lavender font-semibold">{{ daysLeft }}d</span>
             <span class="bg-dark3 border border-[color-mix(in_srgb,var(--color-dark3)_80%,transparent)] rounded-lg px-3 py-1 text-sm text-lavender font-semibold">{{ hoursLeft }}h</span>
+          </div>
+
+          <!-- Gap callout (new) -->
+          <div
+            v-if="dreamScoreGap"
+            class="mt-4 flex flex-col gap-1.5"
+          >
+            <p class="text-xs text-lavender/80">
+              <span class="font-semibold text-[#C95CFF]">{{ dreamScoreGap }}</span>
+              more Dream Score to
+              <span class="font-semibold text-lavender">#{{ targetRank }}</span>
+              <span
+                v-if="targetPercentile"
+                class="text-purple-gray"
+              > ({{ targetPercentile }})</span>
+            </p>
+            <!-- Milestone teaser -->
+            <p
+              v-if="milestoneText"
+              class="text-[10px] text-tier-gold/80 leading-snug"
+            >
+              {{ milestoneText }}
+            </p>
           </div>
         </div>
 
@@ -129,6 +152,10 @@ const props = defineProps<{
   daysLeft: number
   hoursLeft: number
   imageUrl?: string
+  dreamScoreGap?: string
+  targetRank?: string
+  targetPercentile?: string
+  milestoneText?: string
 }>()
 
 const circumference = 2 * Math.PI * 52

@@ -9,12 +9,31 @@
       @learn-more="scrollToHowItWorks"
     />
 
+    <!-- Fastest Path Card (personalized weekly opportunity) -->
+    <FastestPathCard />
+
     <!-- Weekly Tasks Bar -->
     <WeeklyTasksBar
       :tasks="weeklyTasks"
       :completed-count="completedCount"
       :total-count="totalCount"
       @view-all="router.push('/rewards?tab=tasks')"
+    />
+
+    <!-- Dream Reward: Featured reward with progress ring (promoted to top) -->
+    <DreamRewardCard
+      title="Custom Gaming PC"
+      :value="3500"
+      :score="2840"
+      :max-score="5000"
+      :rank="42"
+      :total-participants="1250"
+      :days-left="4"
+      :hours-left="12"
+      dream-score-gap="160"
+      target-rank="38"
+      target-percentile="top 3%"
+      milestone-text="Top 50 unlocks early access to prize selection"
     />
 
     <!-- Glow separator (purple/blue) -->
@@ -77,24 +96,6 @@
     <!-- Divider -->
     <div class="w-full h-px bg-gradient-to-r from-transparent via-dark3 to-transparent" />
 
-    <!-- Dream Reward: Featured reward with progress ring -->
-    <DreamRewardCard
-      title="Custom Gaming PC"
-      :value="3500"
-      :score="2840"
-      :max-score="5000"
-      :rank="42"
-      :total-participants="1250"
-      :days-left="4"
-      :hours-left="12"
-    />
-
-    <!-- Glow separator -->
-    <div class="relative w-full h-[200px] -my-16 pointer-events-none overflow-hidden">
-      <div class="absolute top-1/2 left-1/3 -translate-y-1/2 w-[400px] h-[200px] rounded-full bg-[#C95CFF] opacity-[0.10] blur-[140px]" />
-      <div class="absolute top-1/2 right-1/3 -translate-y-1/2 w-[400px] h-[200px] rounded-full bg-[#FF7847] opacity-[0.08] blur-[140px]" />
-    </div>
-
     <!-- LINGO Score Tiers: 5-tier comparison -->
     <NewTierCards />
 
@@ -123,6 +124,7 @@ import TradingBoosts from '@/components/new-home/TradingBoosts.vue'
 import DreamRewardCard from '@/components/new-home/DreamRewardCard.vue'
 import NewTierCards from '@/components/new-home/NewTierCards.vue'
 import WeeklyTasksBar from '@/components/new-home/WeeklyTasksBar.vue'
+import FastestPathCard from '@/components/new-home/FastestPathCard.vue'
 import SocialProof from '@/components/new-home/SocialProof.vue'
 import HomeFooter from '@/components/new-home/HomeFooter.vue'
 import { useLingoScore } from '@/composables/use-lingo-score'
@@ -142,11 +144,11 @@ function scrollToHowItWorks() {
 }
 
 const liveWins = [
-  { prize: 'AirPods Pro', user: 'alex_m', time: '2m ago', color: '#C95CFF' },
-  { prize: '$50 USDC', user: 'crypto_k', time: '8m ago', color: '#5EB851' },
-  { prize: '250 Powermiles', user: 'whale_3', time: '12m ago', color: '#FF7847' },
-  { prize: 'Raffle Entry', user: 'luna_22', time: '15m ago', color: '#5858F5' },
-  { prize: '$25 LINGO', user: 'staker_99', time: '18m ago', color: '#FFBC70' },
+  { prize: 'AirPods Pro', user: 'alex_m', time: '2m ago', color: '#C95CFF', tier: 'Legend', tierColor: '#FFBC70' },
+  { prize: '$50 USDC', user: 'crypto_k', time: '8m ago', color: '#5EB851', tier: 'Elite', tierColor: '#C95CFF' },
+  { prize: '250 Powermiles', user: 'whale_3', time: '12m ago', color: '#FF7847', tier: 'Holder', tierColor: '#5858F5' },
+  { prize: 'Raffle Entry', user: 'luna_22', time: '15m ago', color: '#5858F5', tier: 'Member', tierColor: '#5EB851' },
+  { prize: '$25 LINGO', user: 'staker_99', time: '18m ago', color: '#FFBC70', tier: 'Legend', tierColor: '#FFBC70' },
 ]
 
 const tradingBoosts = [

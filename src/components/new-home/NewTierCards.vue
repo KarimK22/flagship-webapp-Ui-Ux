@@ -1,10 +1,53 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { TIER_DEFINITIONS } from '@/const/tiers'
+import type { TierDefinition } from '@/const/tiers'
 import GlowButton from '@/components/ui/button/GlowButton.vue'
 import { EButtonColor } from '@/types/shared/button'
 import { useRouter } from 'vue-router'
+import { useTierProgression } from '@/composables/use-tier-progression'
+import { useGetMe } from '@/composables/get-me'
 
 const router = useRouter()
+const { accountAddress } = useGetMe()
+const { currentTier, nextTier, pointsToNextTier } = useTierProgression()
+
+const isAuthenticated = computed(() => !!accountAddress.value)
+
+function isCurrentTier(tier: TierDefinition): boolean {
+  return isAuthenticated.value && tier.id === currentTier.value.id
+}
+
+function isNextTier(tier: TierDefinition): boolean {
+  return isAuthenticated.value && !!nextTier.value && tier.id === nextTier.value.id
+}
+
+// Social proof: derive mock member counts from userShare percentages
+function getMemberCount(tier: TierDefinition): string {
+  const totalUsers = 15800
+  const shareStr = tier.userShare.replace('~', '').replace('%', '')
+  const share = parseInt(shareStr) / 100
+  const count = Math.round(totalUsers * share)
+  return count.toLocaleString()
+}
+
+// Get incremental gains for next tier
+const nextTierGains = computed(() => {
+  if (!nextTier.value) return null
+  const current = currentTier.value
+  const next = nextTier.value
+  const gains: string[] = []
+  if (next.spinsPerWeek > current.spinsPerWeek) {
+    gains.push(`+${next.spinsPerWeek - current.spinsPerWeek} spins/week`)
+  }
+  if (next.pmBonus !== current.pmBonus && next.pmBonus !== '-') {
+    gains.push(`${next.pmBonus} PM bonus`)
+  }
+  if (next.expiryShield !== current.expiryShield && next.expiryShield !== '-') {
+    gains.push(`${next.expiryShield} shield`)
+  }
+  return gains
+})
 
 const tierStyles: Record<string, { hoverClass: string; glowClass: string; badgeBgClass: string; textClass: string; checkClass: string }> = {
   explorer: {
@@ -65,9 +108,32 @@ function getStyle(color: string) {
         <div
           v-for="tier in TIER_DEFINITIONS"
           :key="tier.id"
-          class="relative border border-[color-mix(in_srgb,var(--color-purple-gray)_25%,transparent)] bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_srgb,var(--color-purple-gray)_35%,transparent)_0%,color-mix(in_srgb,var(--color-dark2)_90%,transparent)_55%,color-mix(in_srgb,var(--color-dark1)_90%,transparent)_100%)] shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-purple-gray)_15%,transparent)] rounded-2xl p-4 md:p-5 text-center overflow-hidden transition-[border-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5"
-          :class="getStyle(tier.color).hoverClass"
+          class="relative border bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_srgb,var(--color-purple-gray)_35%,transparent)_0%,color-mix(in_srgb,var(--color-dark2)_90%,transparent)_55%,color-mix(in_srgb,var(--color-dark1)_90%,transparent)_100%)] shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-purple-gray)_15%,transparent)] rounded-2xl p-4 md:p-5 text-center overflow-hidden transition-[border-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5"
+          :class="[
+            getStyle(tier.color).hoverClass,
+            isCurrentTier(tier)
+              ? `border-[${tier.hexColor}] shadow-[0_0_20px_${tier.hexColor}20,inset_0_0_40px_${tier.hexColor}10]`
+              : 'border-[color-mix(in_srgb,var(--color-purple-gray)_25%,transparent)]',
+          ]"
+          :style="isCurrentTier(tier) ? { borderColor: `${tier.hexColor}60`, boxShadow: `0 0 20px ${tier.hexColor}20, inset 0 0 40px ${tier.hexColor}10` } : {}"
         >
+          <!-- "YOU" badge for current tier -->
+          <div
+            v-if="isCurrentTier(tier)"
+            class="absolute top-2 right-2 z-10"
+          >
+            <span
+              class="text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full"
+              :style="{
+                backgroundColor: `${tier.hexColor}20`,
+                color: tier.hexColor,
+                border: `1px solid ${tier.hexColor}40`,
+              }"
+            >
+              YOU
+            </span>
+          </div>
+
           <!-- Glow effect -->
           <div
             class="absolute top-0 left-1/2 -translate-x-1/2 w-[100px] h-[50px] rounded-full blur-[40px] pointer-events-none"
@@ -113,9 +179,14 @@ function getStyle(color: string) {
             </p>
           </div>
 
-          <!-- User share -->
+          <!-- Social proof: member count -->
           <p class="text-xs text-purple-gray/60 mb-3">
-            {{ tier.userShare }} of users
+            <template v-if="isAuthenticated">
+              Join {{ getMemberCount(tier) }} stakers
+            </template>
+            <template v-else>
+              {{ tier.userShare }} of users
+            </template>
           </p>
 
           <!-- Benefits -->
@@ -142,6 +213,33 @@ function getStyle(color: string) {
               <span>{{ benefit }}</span>
             </li>
           </ul>
+
+          <!-- Incremental gains callout for next tier -->
+          <div
+            v-if="isNextTier(tier) && nextTierGains && nextTierGains.length > 0"
+            class="mt-3 pt-3 border-t border-[color-mix(in_srgb,var(--color-purple-gray)_15%,transparent)]"
+          >
+            <p
+              class="text-[10px] font-semibold mb-1"
+              :style="{ color: tier.hexColor }"
+            >
+              {{ pointsToNextTier.toLocaleString() }} pts away
+            </p>
+            <div class="flex flex-wrap gap-1">
+              <span
+                v-for="gain in nextTierGains"
+                :key="gain"
+                class="text-[9px] px-1.5 py-0.5 rounded-full"
+                :style="{
+                  backgroundColor: `${tier.hexColor}12`,
+                  color: tier.hexColor,
+                  border: `1px solid ${tier.hexColor}20`,
+                }"
+              >
+                {{ gain }}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
 

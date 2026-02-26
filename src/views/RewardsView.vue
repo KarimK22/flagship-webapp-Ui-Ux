@@ -32,9 +32,15 @@
                 @click="updateActiveTab(tab.value)"
               >
                 <TabLabelBadge
-                  v-if="tab.badgeText"
+                  v-if="tab.badgeText && !isTabLocked(tab.value)"
                   :label="tab.label"
                   :badge-text="tab.badgeText"
+                />
+                <TabLabelLock
+                  v-else-if="isTabLocked(tab.value) && tabLockRules[tab.value]"
+                  :label="tab.label"
+                  :tier-name="tabLockRules[tab.value]!"
+                  :tier-color="TIER_COLORS[tabLockRules[tab.value]!]"
                 />
                 <span v-else>{{ tab.label }}</span>
               </TabsTrigger>
@@ -74,7 +80,14 @@
             <AirdropsWrapper />
           </div>
           <div v-if="activeTab === 'experiences'">
-            <ExperiencesWrapper />
+            <LockedTabContent
+              v-if="isTabLocked('experiences') && tabLockRules['experiences']"
+              :tier-name="tabLockRules['experiences']!"
+              :tier-color="TIER_COLORS[tabLockRules['experiences']!]"
+              :points-away="pointsToNextTier"
+              feature-description="Exclusive Experiences"
+            />
+            <ExperiencesWrapper v-else />
           </div>
         </div>
       </BaseTabs>
@@ -120,6 +133,10 @@ import AsteroidContainer from '@/components/home-view/AsteroidContainer.vue'
 import HowItWorksCard from '@/components/ui/HowItWorksCard.vue'
 import type { HowItWorksSection } from '@/components/ui/HowItWorksCard.vue'
 import UpgradeNudge from '@/components/lingo-score/UpgradeNudge.vue'
+import TabLabelLock from '@/components/rewards/TabLabelLock.vue'
+import LockedTabContent from '@/components/rewards/LockedTabContent.vue'
+import { useTierProgression } from '@/composables/use-tier-progression'
+import { TierName } from '@/const/tiers'
 
 type TabValue =
   | 'raffle'
@@ -154,6 +171,31 @@ const router = useRouter()
 const { showUnclaimedRaffleModal, unclaimedRaffle, hideWonRaffleModal, prizeTitle, prizeImage } = useUnclaimedRaffles()
 const { isConnected } = useGetMe()
 const { t } = useI18n()
+const { currentTier, pointsToNextTier } = useTierProgression()
+
+// Tab lock rules: experiences requires Elite tier
+const tabLockRules: Partial<Record<TabValue, TierName>> = {
+  experiences: TierName.ELITE,
+}
+
+const TIER_ORDER: TierName[] = [TierName.EXPLORER, TierName.MEMBER, TierName.HOLDER, TierName.ELITE, TierName.LEGEND]
+
+function isTabLocked(tabValue: TabValue): boolean {
+  const requiredTier = tabLockRules[tabValue]
+  if (!requiredTier) return false
+  const currentIdx = TIER_ORDER.indexOf(currentTier.value.id as TierName)
+  const requiredIdx = TIER_ORDER.indexOf(requiredTier)
+  return currentIdx < requiredIdx
+}
+
+// Get the required tier color for locked tabs
+const TIER_COLORS: Record<TierName, string> = {
+  [TierName.EXPLORER]: '#7B8794',
+  [TierName.MEMBER]: '#5EB851',
+  [TierName.HOLDER]: '#5858F5',
+  [TierName.ELITE]: '#C95CFF',
+  [TierName.LEGEND]: '#FFBC70',
+}
 
 const wheelsExplainers = computed<HowItWorksSection[]>(() => [
   {

@@ -1,5 +1,8 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import type { WeeklyTask } from '@/composables/use-weekly-tasks'
+import { useWeeklyTasks } from '@/composables/use-weekly-tasks'
+import { useTierProgression } from '@/composables/use-tier-progression'
 
 defineProps<{
   tasks: WeeklyTask[]
@@ -10,6 +13,38 @@ defineProps<{
 const emit = defineEmits<{
   (e: 'viewAll'): void
 }>()
+
+const { fullSetBonus, resetDate } = useWeeklyTasks()
+const { totalScore, nextTier, pointsToNextTier } = useTierProgression()
+
+// Calculate remaining points from incomplete tasks
+const remainingPoints = computed(() => {
+  const { tasks } = useWeeklyTasks()
+  const incomplete = tasks.value.filter(t => !t.completed)
+  const taskPts = incomplete.reduce((sum, t) => sum + t.points, 0)
+  return taskPts + fullSetBonus
+})
+
+const projectedScore = computed(() => totalScore.value + remainingPoints.value)
+
+// Find fastest path task (highest points, incomplete)
+const fastestTask = computed(() => {
+  const { tasks } = useWeeklyTasks()
+  const incomplete = tasks.value.filter(t => !t.completed)
+  if (incomplete.length === 0) return null
+  return incomplete.reduce((max, t) => t.points > max.points ? t : max, incomplete[0])
+})
+
+// Countdown to reset
+const countdown = computed(() => {
+  const now = new Date()
+  const reset = new Date(resetDate.value)
+  const diff = reset.getTime() - now.getTime()
+  if (diff <= 0) return null
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24))
+  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))
+  return `${days}d ${hours}h`
+})
 </script>
 
 <template>
@@ -26,12 +61,21 @@ const emit = defineEmits<{
               {{ completedCount }}/{{ totalCount }}
             </span>
           </div>
-          <button
-            class="text-xs text-purple-gray hover:text-lavender transition-colors cursor-pointer"
-            @click="emit('viewAll')"
-          >
-            View All
-          </button>
+          <div class="flex items-center gap-3">
+            <!-- Urgency countdown -->
+            <span
+              v-if="countdown && (totalCount - completedCount) > 0"
+              class="text-[10px] text-purple-gray/60 hidden sm:inline"
+            >
+              {{ totalCount - completedCount }} left · Resets in {{ countdown }}
+            </span>
+            <button
+              class="text-xs text-purple-gray hover:text-lavender transition-colors cursor-pointer"
+              @click="emit('viewAll')"
+            >
+              View All
+            </button>
+          </div>
         </div>
 
         <!-- Task progress dots -->
@@ -53,7 +97,9 @@ const emit = defineEmits<{
                 class="w-8 h-8 md:w-10 md:h-10 rounded-full border-2 flex items-center justify-center transition-all duration-300 flex-shrink-0"
                 :class="task.completed
                   ? 'border-green1 bg-green1/20'
-                  : 'border-dark3 bg-dark2'"
+                  : fastestTask?.id === task.id
+                    ? 'border-[#FF7847] bg-[#FF7847]/10'
+                    : 'border-dark3 bg-dark2'"
               >
                 <!-- Checkmark -->
                 <svg
@@ -70,6 +116,11 @@ const emit = defineEmits<{
                     stroke-linejoin="round"
                   />
                 </svg>
+                <!-- Fire icon for fastest path -->
+                <span
+                  v-else-if="fastestTask?.id === task.id"
+                  class="text-xs"
+                >🔥</span>
                 <!-- Number -->
                 <span
                   v-else
@@ -79,15 +130,49 @@ const emit = defineEmits<{
                 </span>
               </div>
 
-              <!-- Tooltip -->
+              <!-- Enhanced Tooltip -->
               <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1.5 rounded-lg bg-dark1 border border-dark3 text-xs text-lavender whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
                 <span :class="task.completed ? 'line-through text-purple-gray' : ''">
                   {{ task.name }}
                 </span>
                 <span class="text-purple-gray/60 ml-1">{{ task.description }}</span>
+                <!-- Tier progress info -->
+                <div
+                  v-if="!task.completed && nextTier && pointsToNextTier > 0"
+                  class="mt-1 pt-1 border-t border-dark3"
+                >
+                  <span
+                    class="text-[10px]"
+                    :style="{ color: nextTier.hexColor }"
+                  >
+                    {{ fastestTask?.id === task.id ? '🔥 Fastest · ' : '' }}{{ Math.round((task.points / pointsToNextTier) * 100) }}% closer to {{ nextTier.name }}
+                  </span>
+                </div>
               </div>
             </div>
           </template>
+        </div>
+
+        <!-- Tier context row -->
+        <div
+          v-if="nextTier && (totalCount - completedCount) > 0"
+          class="mt-3 flex items-center justify-between gap-2"
+        >
+          <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
+            <span class="text-[11px] text-purple-gray">
+              Complete all {{ totalCount }} tasks = <span class="font-semibold text-lavender">+{{ remainingPoints }} pts</span>
+            </span>
+            <span class="text-[11px] text-purple-gray/60 hidden sm:inline">
+              → brings you to
+              <span
+                class="font-semibold"
+                :style="{ color: nextTier.hexColor }"
+              >
+                {{ projectedScore.toLocaleString() }}/{{ nextTier.scoreMin.toLocaleString() }}
+              </span>
+              for {{ nextTier.name }}
+            </span>
+          </div>
         </div>
 
         <!-- Full set bonus indicator -->

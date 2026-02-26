@@ -7,18 +7,20 @@ interface Winner {
   wheel: string
   time: string
   color: string
+  tier?: string
+  tierColor?: string
 }
 
 // Mock recent winners — replace with API/WebSocket feed
 const allWinners: Winner[] = [
-  { user: 'alex_m', prize: 'AirPods Pro', wheel: 'VIP', time: '2m ago', color: '#FFBC70' },
-  { user: 'crypto_k', prize: '$50 USDC', wheel: 'Staking', time: '5m ago', color: '#5858F5' },
-  { user: 'whale_3', prize: '500 PM', wheel: 'Welcome', time: '8m ago', color: '#5EB851' },
-  { user: 'luna_22', prize: '$25 LINGO', wheel: 'VIP', time: '12m ago', color: '#FFBC70' },
-  { user: 'staker_99', prize: 'Raffle Entry', wheel: 'Staking', time: '15m ago', color: '#5858F5' },
-  { user: 'hodl_xyz', prize: '1000 PM', wheel: 'Welcome', time: '18m ago', color: '#5EB851' },
-  { user: 'degen_42', prize: '$100 Voucher', wheel: 'VIP', time: '22m ago', color: '#FFBC70' },
-  { user: 'newbie_1', prize: '250 PM', wheel: 'Welcome', time: '25m ago', color: '#5EB851' },
+  { user: 'alex_m', prize: 'AirPods Pro', wheel: 'VIP', time: '2m ago', color: '#FFBC70', tier: 'Legend', tierColor: '#FFBC70' },
+  { user: 'crypto_k', prize: '$50 USDC', wheel: 'Staking', time: '5m ago', color: '#5858F5', tier: 'Elite', tierColor: '#C95CFF' },
+  { user: 'whale_3', prize: '500 PM', wheel: 'Welcome', time: '8m ago', color: '#5EB851', tier: 'Holder', tierColor: '#5858F5' },
+  { user: 'luna_22', prize: '$25 LINGO', wheel: 'VIP', time: '12m ago', color: '#FFBC70', tier: 'Member', tierColor: '#5EB851' },
+  { user: 'staker_99', prize: 'Raffle Entry', wheel: 'Staking', time: '15m ago', color: '#5858F5', tier: 'Legend', tierColor: '#FFBC70' },
+  { user: 'hodl_xyz', prize: '1000 PM', wheel: 'Welcome', time: '18m ago', color: '#5EB851', tier: 'Holder', tierColor: '#5858F5' },
+  { user: 'degen_42', prize: '$100 Voucher', wheel: 'VIP', time: '22m ago', color: '#FFBC70', tier: 'Elite', tierColor: '#C95CFF' },
+  { user: 'newbie_1', prize: '250 PM', wheel: 'Welcome', time: '25m ago', color: '#5EB851', tier: 'Explorer', tierColor: '#7B8794' },
 ]
 
 const visibleIndex = ref(0)
@@ -74,6 +76,16 @@ function getVisible(): Winner[] {
           class="flex items-center gap-2 flex-shrink-0"
         >
           <span class="text-xs text-purple-gray">{{ winner.user }}</span>
+          <!-- Inline tier badge -->
+          <span
+            v-if="winner.tier"
+            class="text-[9px] font-bold px-1.5 py-0.5 rounded-full"
+            :style="{
+              color: winner.tierColor || '#7B8794',
+              backgroundColor: `${winner.tierColor || '#7B8794'}15`,
+              border: `1px solid ${winner.tierColor || '#7B8794'}25`,
+            }"
+          >{{ winner.tier }}</span>
           <span class="text-xs text-lavender/70">won</span>
           <span
             class="text-xs font-semibold"
