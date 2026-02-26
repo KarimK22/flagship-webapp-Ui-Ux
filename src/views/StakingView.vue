@@ -10,8 +10,7 @@ import APYDetails from '@/components/staking-view/APYDetails.vue'
 import BuyLingoBanner from '@/components/staking-view/BuyLingoBanner.vue'
 import ClaimSummaryCard from '@/components/staking-view/ClaimSummaryCard.vue'
 import PMEarnRateCard from '@/components/staking-view/PMEarnRateCard.vue'
-import TierProgressionCard from '@/components/lingo-score/TierProgressionCard.vue'
-import TierComparisonCard from '@/components/lingo-score/TierComparisonCard.vue'
+import TierJourneyCard from '@/components/lingo-score/TierJourneyCard.vue'
 import UpgradeNudge from '@/components/lingo-score/UpgradeNudge.vue'
 import HowItWorksCard from '@/components/ui/HowItWorksCard.vue'
 import type { HowItWorksSection } from '@/components/ui/HowItWorksCard.vue'
@@ -146,14 +145,9 @@ onMounted(() => {
       <UpgradeNudge context="pm-earn-rate" />
     </div>
 
-    <!-- You vs Next Tier (compact side-by-side comparison) -->
+    <!-- Unified Tier Journey (replaces separate TierComparisonCard + TierProgressionCard) -->
     <div class="container mb-6">
-      <TierComparisonCard compact />
-    </div>
-
-    <!-- Tier Progression (compact Starbucks-style loyalty card) -->
-    <div class="container mb-6">
-      <TierProgressionCard compact />
+      <TierJourneyCard />
     </div>
 
     <HoldingCards />

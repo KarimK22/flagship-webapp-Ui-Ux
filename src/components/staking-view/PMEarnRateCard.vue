@@ -6,10 +6,12 @@ import { useGetMe } from '@/composables/get-me'
 import { LOCK_DURATION_ID } from '@/types/staking'
 import { useI18n } from 'vue-i18n'
 import { formatNumberToUS } from '@/composables/helpers'
+import { useTierProgression } from '@/composables/use-tier-progression'
 
 const { t } = useI18n()
 const { isConnected } = useGetMe()
 const { totalStakedLingo, hasStakes, myStakesList } = useStakes()
+const { nextTier, lockMonths } = useTierProgression()
 
 // Compute daily PM locally (same logic as stakes composable, but it's not exported)
 const currentDailyPowerMileGeneration = computed(() => {
@@ -124,6 +126,25 @@ const upgradeSuggestion = computed(() => {
   return {
     months: next.months,
     boostLabel: next.boostLabel,
+  }
+})
+
+// Tier lock context — connect lock duration to tier requirements
+const tierLockContext = computed(() => {
+  if (!nextTier.value || nextTier.value.lockMonthsMin <= 0) return null
+  const required = nextTier.value.lockMonthsMin
+  const current = lockMonths.value
+  if (current >= required) {
+    return {
+      met: true,
+      message: `${nextTier.value.name} lock requirement met`,
+      color: '#5EB851',
+    }
+  }
+  return {
+    met: false,
+    message: `${nextTier.value.name} requires ${required}mo lock`,
+    color: nextTier.value.hexColor,
   }
 })
 
@@ -310,6 +331,30 @@ function toggleDemo() {
               bonus: upgradeSuggestion.boostLabel,
             }) }}
           </p>
+        </div>
+
+        <!-- Tier lock context -->
+        <div
+          v-if="tierLockContext"
+          class="flex items-center gap-2 px-3 py-2.5 rounded-xl mt-2"
+          :style="{
+            backgroundColor: `${tierLockContext.color}08`,
+            border: `1px solid ${tierLockContext.color}15`,
+          }"
+        >
+          <span class="text-sm flex-shrink-0">{{ tierLockContext.met ? '✅' : '🔒' }}</span>
+          <p
+            class="text-xs font-medium"
+            :style="{ color: tierLockContext.color }"
+          >
+            {{ tierLockContext.message }}
+          </p>
+          <span
+            v-if="!tierLockContext.met"
+            class="text-[10px] text-purple-gray/50 ml-auto flex-shrink-0"
+          >
+            Currently {{ lockMonths }}mo
+          </span>
         </div>
       </div>
     </div>
