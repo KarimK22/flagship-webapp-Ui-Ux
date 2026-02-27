@@ -90,8 +90,8 @@ function getStyle(color: string) {
 </script>
 
 <template>
-  <section class="px-6 md:px-10 lg:px-16 py-20">
-    <div class="max-w-7xl mx-auto">
+  <section class="px-4 md:px-6 lg:px-8 py-20">
+    <div class="mx-auto">
       <!-- Header -->
       <h2 class="text-3xl md:text-4xl font-medium text-lavender text-center mb-4">
         What You Earn Per Tier
