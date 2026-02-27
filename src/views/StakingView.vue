@@ -14,10 +14,13 @@ import TierJourneyCard from '@/components/lingo-score/TierJourneyCard.vue'
 import UpgradeNudge from '@/components/lingo-score/UpgradeNudge.vue'
 import HowItWorksCard from '@/components/ui/HowItWorksCard.vue'
 import type { HowItWorksSection } from '@/components/ui/HowItWorksCard.vue'
+import NewTierCards from '@/components/new-home/NewTierCards.vue'
+import { TIER_DEFINITIONS } from '@/const/tiers'
 import mixpanel from 'mixpanel-browser'
 import { computed, onMounted } from 'vue'
 import { useGetMe } from '@/composables/get-me'
 import { useBalance } from '@/composables/contracts/balance'
+import { useWalletConnect } from '@/composables/wallet/use-wallet-connect'
 import BaseBanner from '@/components/rewards/BaseBanner.vue'
 import { useApy } from '@/composables/use-apy'
 import { EButtonColor } from '@/types/shared/button'
@@ -30,6 +33,7 @@ const { t } = useI18n()
 const { failedClaims } = useApy()
 const { isConnected } = useGetMe()
 const { tokenBalance } = useBalance()
+const { connect } = useWalletConnect()
 
 const showBuyBanner = computed(() => isConnected.value && tokenBalance.value === 0)
 
@@ -123,42 +127,176 @@ onMounted(() => {
       />
     </Transition>
 
-    <APYDetails />
+    <!-- ═══ PUBLIC-FACING CONTENT (logged out) ═══ -->
+    <template v-if="!isConnected">
+      <!-- APY Highlight -->
+      <div class="container max-w-[1320px] mb-14 flex justify-center">
+        <div
+          class="relative inline-flex flex-col items-center gap-3 px-14 py-10 rounded-2xl overflow-hidden"
+          style="
+            background: radial-gradient(ellipse 140% 80% at 50% 0%, color-mix(in srgb, var(--color-purple-gray) 12%, transparent) 0%, transparent 60%),
+              linear-gradient(180deg, color-mix(in srgb, var(--color-dark2) 90%, transparent) 0%, color-mix(in srgb, var(--color-dark1) 95%, transparent) 100%);
+            border: 1px solid color-mix(in srgb, var(--color-purple-gray) 20%, transparent);
+            box-shadow: 0 0 60px color-mix(in srgb, var(--color-purple-gray) 8%, transparent);
+          "
+        >
+          <span class="text-xs text-purple-gray tracking-[0.2em] uppercase font-semibold">
+            Current APY
+          </span>
+          <span class="text-7xl md:text-8xl font-bold text-lavender tracking-tight leading-none">
+            12%
+          </span>
+          <span class="text-sm text-purple-gray/70">
+            Earn LINGO rewards just by staking
+          </span>
+        </div>
+      </div>
 
-    <!-- Claim summary (merged from Claim nav) -->
-    <div class="container mb-6">
-      <ClaimSummaryCard />
-    </div>
+      <!-- What You Earn Per Tier -->
+      <div class="container max-w-[1320px] mb-14">
+        <h2 class="text-3xl md:text-4xl font-medium text-lavender text-center mb-3">
+          What You Earn Per Tier
+        </h2>
+        <p class="text-purple-gray/60 text-center text-sm mb-10 max-w-xl mx-auto">
+          Higher tiers unlock more spins, Power Miles bonuses, and expiry shields
+        </p>
 
-    <!-- PM Earn Rate (lock multiplier breakdown) -->
-    <div class="container mb-6">
-      <PMEarnRateCard />
-    </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div
+            v-for="tier in TIER_DEFINITIONS"
+            :key="tier.id"
+            class="rounded-xl p-5 text-center transition-all duration-200 hover:-translate-y-0.5"
+            :style="{
+              background: `linear-gradient(180deg, ${tier.hexColor}08 0%, transparent 60%), linear-gradient(180deg, color-mix(in srgb, var(--color-dark2) 92%, transparent) 0%, color-mix(in srgb, var(--color-dark1) 95%, transparent) 100%)`,
+              border: `1px solid ${tier.hexColor}25`,
+            }"
+          >
+            <!-- Tier name -->
+            <h3
+              class="text-lg font-semibold mb-3"
+              :style="{ color: tier.hexColor }"
+            >
+              {{ tier.name }}
+            </h3>
 
-    <!-- PM Upgrade Nudge -->
-    <div class="container mb-6">
-      <UpgradeNudge context="pm-earn-rate" />
-    </div>
+            <!-- Stats -->
+            <div class="space-y-2.5">
+              <!-- Spins -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs text-purple-gray/60">Spins/wk</span>
+                <span
+                  class="text-sm font-bold"
+                  :style="{ color: tier.hexColor }"
+                >
+                  {{ tier.spinsPerWeek }}
+                </span>
+              </div>
 
-    <!-- Unified Tier Journey (replaces separate TierComparisonCard + TierProgressionCard) -->
-    <div class="container mb-6">
-      <TierJourneyCard />
-    </div>
+              <!-- PM Bonus -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs text-purple-gray/60">PM Bonus</span>
+                <span
+                  class="text-sm font-bold"
+                  :style="{ color: tier.pmBonus !== '-' ? tier.hexColor : 'var(--color-purple-gray)' }"
+                >
+                  {{ tier.pmBonus !== '-' ? tier.pmBonus : '—' }}
+                </span>
+              </div>
 
-    <HoldingCards />
+              <!-- Shield -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs text-purple-gray/60">Shield</span>
+                <span
+                  class="text-sm font-bold"
+                  :style="{ color: tier.expiryShield !== '-' ? tier.hexColor : 'var(--color-purple-gray)' }"
+                >
+                  {{ tier.expiryShield !== '-' ? tier.expiryShield : '—' }}
+                </span>
+              </div>
 
-    <!-- active holdings -->
-    <HoldingsTable />
+              <!-- Divider -->
+              <div
+                class="h-px my-1"
+                :style="{ backgroundColor: `${tier.hexColor}15` }"
+              />
 
-    <!-- power miles usage history -->
-    <PowerActivities />
+              <!-- Stake requirement -->
+              <div class="text-xs text-purple-gray/50">
+                <template v-if="tier.stakeMinUsd > 0">
+                  Stake ${{ tier.stakeMinUsd }}+
+                  <template v-if="tier.lockMonthsMin > 0">
+                    · {{ tier.lockMonthsMin }}mo lock
+                  </template>
+                </template>
+                <template v-else>
+                  No stake needed
+                </template>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-    <!-- holding history -->
-    <HoldingActivities />
+      <!-- Tier Cards (reused from homepage) -->
+      <NewTierCards />
 
-    <!-- How It Works — bottom of page -->
-    <div class="container mt-8 mb-6">
-      <HowItWorksCard :sections="stakingExplainers" />
-    </div>
+      <!-- Login CTA -->
+      <div class="container max-w-[1320px] mb-12 text-center">
+        <h3 class="text-2xl md:text-3xl font-medium text-lavender mb-2">
+          Ready to start earning?
+        </h3>
+        <p class="text-purple-gray/60 text-sm mb-6 max-w-md mx-auto">
+          Log in to stake your LINGO and unlock tier rewards
+        </p>
+        <GlowButton
+          :color="EButtonColor.BLUE"
+          class="!h-12 px-10"
+          @click.stop.prevent="connect"
+        >
+          <span class="text-base font-bold">Log In to Stake</span>
+        </GlowButton>
+      </div>
+    </template>
+
+    <!-- ═══ AUTHENTICATED CONTENT ═══ -->
+    <template v-if="isConnected">
+      <APYDetails />
+
+      <!-- Claim summary (merged from Claim nav) -->
+      <div class="container mb-6">
+        <ClaimSummaryCard />
+      </div>
+
+      <!-- PM Earn Rate (lock multiplier breakdown) -->
+      <div class="container mb-6">
+        <PMEarnRateCard />
+      </div>
+
+      <!-- PM Upgrade Nudge -->
+      <div class="container mb-6">
+        <UpgradeNudge context="pm-earn-rate" />
+      </div>
+
+      <!-- Unified Tier Journey (replaces separate TierComparisonCard + TierProgressionCard) -->
+      <div class="container mb-6">
+        <TierJourneyCard />
+      </div>
+
+      <HoldingCards />
+
+      <!-- active holdings -->
+      <HoldingsTable />
+
+      <!-- power miles usage history -->
+      <PowerActivities />
+
+      <!-- holding history -->
+      <HoldingActivities />
+
+      <!-- How It Works — bottom of page -->
+      <div class="container mt-8 mb-6">
+        <HowItWorksCard :sections="stakingExplainers" />
+      </div>
+    </template>
   </div>
 </template>
