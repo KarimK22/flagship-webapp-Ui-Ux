@@ -3,6 +3,11 @@ import { useLingoScore } from '@/composables/use-lingo-score'
 import { TIER_DEFINITIONS } from '@/const/tiers'
 import { ScoreTrack, SCORE_TRACKS } from '@/types/lingo-score'
 
+export interface SubTask {
+  label: string
+  done: boolean
+}
+
 export interface UpgradeAction {
   trackId: ScoreTrack
   trackName: string
@@ -15,6 +20,7 @@ export interface UpgradeAction {
   maxPoints: number
   percentage: number
   priority: 'high' | 'medium' | 'low'
+  subTasks: SubTask[]
 }
 
 export interface MissingBenefit {
@@ -72,6 +78,23 @@ export function useTierProgression() {
           ? `${nextTier.value.name} requires a ${nextTier.value.lockMonthsMin}-month lock`
           : 'Every $100 staked earns more points over time'
 
+      const stakeSubTasks: SubTask[] = [
+        {
+          label: `Stake $${nextTier.value.stakeMinUsd}+ in LINGO`,
+          done: stakeUsd.value >= nextTier.value.stakeMinUsd,
+        },
+        ...(nextTier.value.lockMonthsMin > 0
+          ? [{
+              label: `Lock tokens for ${nextTier.value.lockMonthsMin}+ months`,
+              done: lockMonths.value >= nextTier.value.lockMonthsMin,
+            }]
+          : []),
+        {
+          label: 'Claim your staking rewards',
+          done: false,
+        },
+      ]
+
       actions.push({
         trackId: ScoreTrack.STAKE,
         trackName: stakeTrack.name,
@@ -84,6 +107,7 @@ export function useTierProgression() {
         maxPoints: stakeTrack.maxPoints,
         percentage: (tracks[ScoreTrack.STAKE] / stakeTrack.maxPoints) * 100,
         priority: stakeUsd.value < nextTier.value.stakeMinUsd ? 'high' : 'medium',
+        subTasks: stakeSubTasks,
       })
     }
 
@@ -103,6 +127,11 @@ export function useTierProgression() {
         maxPoints: playTrack.maxPoints,
         percentage: (tracks[ScoreTrack.PLAY] / playTrack.maxPoints) * 100,
         priority: tracks[ScoreTrack.PLAY] < playTrack.maxPoints * 0.3 ? 'high' : 'medium',
+        subTasks: [
+          { label: 'Spin the wheel every week', done: false },
+          { label: 'Enter raffle draws', done: false },
+          { label: 'Complete daily tasks', done: false },
+        ],
       })
     }
 
@@ -122,6 +151,11 @@ export function useTierProgression() {
         maxPoints: growTrack.maxPoints,
         percentage: (tracks[ScoreTrack.GROW] / growTrack.maxPoints) * 100,
         priority: tracks[ScoreTrack.GROW] < growTrack.maxPoints * 0.2 ? 'high' : 'low',
+        subTasks: [
+          { label: 'Send a referral invite', done: false },
+          { label: 'Maintain a daily login streak', done: false },
+          { label: 'Join the Discord community', done: false },
+        ],
       })
     }
 
@@ -141,6 +175,10 @@ export function useTierProgression() {
         maxPoints: tradeTrack.maxPoints,
         percentage: (tracks[ScoreTrack.TRADE] / tradeTrack.maxPoints) * 100,
         priority: tracks[ScoreTrack.TRADE] < tradeTrack.maxPoints * 0.1 ? 'high' : 'low',
+        subTasks: [
+          { label: 'Buy $LINGO on a supported exchange', done: false },
+          { label: 'Complete a swap on the platform', done: false },
+        ],
       })
     }
 

@@ -409,76 +409,129 @@ function goToStaking() {
         </div>
       </div>
 
-      <!-- Track sections (grid) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Track sections -->
+      <div class="space-y-4">
         <div
           v-for="action in upgradeActions"
           :key="action.trackId"
-          class="relative rounded-xl p-5 border transition-all duration-200 hover:-translate-y-0.5"
+          class="relative rounded-xl border overflow-hidden"
           :style="{
             border: `1px solid ${action.trackColor}20`,
-            background: `linear-gradient(135deg, ${action.trackColor}06 0%, transparent 60%), color-mix(in srgb, var(--color-dark2) 60%, transparent)`,
+            background: `color-mix(in srgb, var(--color-dark2) 60%, transparent)`,
           }"
         >
-          <!-- Track header -->
-          <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-2.5">
+          <!-- Track header bar -->
+          <div
+            class="flex items-center justify-between px-5 py-4"
+            :style="{
+              background: `linear-gradient(135deg, ${action.trackColor}10 0%, transparent 70%)`,
+            }"
+          >
+            <div class="flex items-center gap-3">
               <div
-                class="w-9 h-9 rounded-lg flex items-center justify-center text-base"
+                class="w-10 h-10 rounded-xl flex items-center justify-center text-lg"
                 :style="{
                   backgroundColor: `${action.trackColor}15`,
+                  border: `1px solid ${action.trackColor}20`,
                 }"
               >
                 {{ action.icon }}
               </div>
               <div>
-                <span
-                  class="text-sm font-bold uppercase tracking-wider"
-                  :style="{ color: action.trackColor }"
-                >
-                  {{ action.trackName }}
-                </span>
-                <span
-                  v-if="action.priority === 'high'"
-                  class="ml-2 text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-[#FF7847]/15 text-[#FF7847]"
-                >
-                  Required
-                </span>
+                <div class="flex items-center gap-2">
+                  <span
+                    class="text-base font-bold uppercase tracking-wider"
+                    :style="{ color: action.trackColor }"
+                  >
+                    {{ action.trackName }}
+                  </span>
+                  <span
+                    v-if="action.priority === 'high'"
+                    class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-[#FF7847]/15 text-[#FF7847]"
+                  >
+                    Required
+                  </span>
+                </div>
+                <p class="text-xs text-purple-gray mt-0.5">
+                  {{ action.detail }}
+                </p>
               </div>
             </div>
-            <div class="text-right">
-              <span
+            <div class="text-right flex-shrink-0 ml-4">
+              <div
                 class="text-lg font-bold tabular-nums"
                 :style="{ color: action.trackColor }"
               >
                 +{{ action.estimatedPoints }}
-              </span>
-              <span class="text-[10px] text-purple-gray/50 ml-0.5">pts</span>
+              </div>
+              <div class="text-[10px] text-purple-gray/50">
+                pts available
+              </div>
             </div>
           </div>
 
-          <!-- Action & detail -->
-          <h4 class="text-sm font-medium text-lavender mb-0.5 leading-snug">
-            {{ action.action }}
-          </h4>
-          <p class="text-xs text-purple-gray leading-relaxed mb-3">
-            {{ action.detail }}
-          </p>
-
           <!-- Progress bar -->
-          <div class="flex items-center gap-3">
-            <div class="flex-1 h-1.5 rounded-full bg-dark3 overflow-hidden">
-              <div
-                class="h-full rounded-full transition-all duration-700 ease-out"
-                :style="{
-                  width: `${Math.min(100, action.percentage)}%`,
-                  backgroundColor: action.trackColor,
-                }"
-              />
+          <div class="px-5 pb-1 pt-0">
+            <div class="flex items-center gap-3">
+              <div class="flex-1 h-1.5 rounded-full bg-dark3 overflow-hidden">
+                <div
+                  class="h-full rounded-full transition-all duration-700 ease-out"
+                  :style="{
+                    width: `${Math.min(100, action.percentage)}%`,
+                    backgroundColor: action.trackColor,
+                  }"
+                />
+              </div>
+              <span class="text-[10px] text-purple-gray/60 flex-shrink-0 tabular-nums">
+                {{ action.currentPoints.toLocaleString() }}/{{ action.maxPoints.toLocaleString() }}
+              </span>
             </div>
-            <span class="text-[10px] text-purple-gray/60 flex-shrink-0 tabular-nums">
-              {{ action.currentPoints.toLocaleString() }}/{{ action.maxPoints.toLocaleString() }}
-            </span>
+          </div>
+
+          <!-- Sub-tasks -->
+          <div class="px-5 pb-4 pt-3">
+            <div class="space-y-2">
+              <div
+                v-for="task in action.subTasks"
+                :key="task.label"
+                class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-colors"
+                :style="{
+                  backgroundColor: task.done ? `${action.trackColor}08` : 'color-mix(in srgb, var(--color-dark3) 40%, transparent)',
+                  border: `1px solid ${task.done ? action.trackColor + '20' : 'color-mix(in srgb, var(--color-purple-gray) 10%, transparent)'}`,
+                }"
+              >
+                <!-- Check circle -->
+                <div
+                  class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 border"
+                  :style="{
+                    backgroundColor: task.done ? action.trackColor : 'transparent',
+                    borderColor: task.done ? action.trackColor : 'color-mix(in srgb, var(--color-purple-gray) 30%, transparent)',
+                  }"
+                >
+                  <svg
+                    v-if="task.done"
+                    class="w-3 h-3 text-dark1"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                  >
+                    <path
+                      d="M2.5 6l2.5 2.5 4.5-5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <!-- Task label -->
+                <span
+                  class="text-sm"
+                  :class="task.done ? 'text-purple-gray/50 line-through' : 'text-lavender/90'"
+                >
+                  {{ task.label }}
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
