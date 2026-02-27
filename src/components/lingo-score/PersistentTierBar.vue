@@ -1,12 +1,18 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 import { useTierProgression } from '@/composables/use-tier-progression'
 import { useGetMe } from '@/composables/get-me'
 import { useDemoMode } from '@/composables/use-demo-mode'
 import { TIER_DEFINITIONS } from '@/const/tiers'
 import TierBadge from './TierBadge.vue'
 
+const route = useRoute()
 const { accountAddress } = useGetMe()
 const { isDemoMode } = useDemoMode()
+
+// Hide on membership page — LingoScoreDashboard already shows the journey bar there
+const isMembershipPage = computed(() => route.path === '/membership')
 
 const {
   totalScore,
@@ -29,7 +35,7 @@ const {
     leave-to-class="opacity-0 -translate-y-1 max-h-0"
   >
     <div
-      v-if="(accountAddress || isDemoMode) && nextTier"
+      v-if="(accountAddress || isDemoMode) && nextTier && !isMembershipPage"
       class="w-full border-b border-[color-mix(in_srgb,var(--color-purple-gray)_12%,transparent)] bg-[color-mix(in_srgb,var(--color-dark1)_95%,transparent)]"
     >
       <div class="w-full max-w-full lg:max-w-screen-lg xl:max-w-screen-2xl mx-auto px-4 lg:px-8 py-1.5 flex items-center gap-3 md:gap-5">

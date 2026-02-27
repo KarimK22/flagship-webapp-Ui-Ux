@@ -18,65 +18,97 @@ const typeIcons: Record<string, string> = {
 
 <template>
   <div
-    class="rounded-2xl border border-[color-mix(in_srgb,var(--color-purple-gray)_20%,transparent)] overflow-hidden"
+    class="relative rounded-2xl overflow-hidden"
     :style="{
-      background: `radial-gradient(120% 120% at 100% 0%, ${nextTier.hexColor}12 0%, color-mix(in srgb, var(--color-dark2) 95%, transparent) 50%, color-mix(in srgb, var(--color-dark1) 95%, transparent) 100%)`,
+      border: `1px solid ${nextTier.hexColor}30`,
+      boxShadow: `0 0 40px ${nextTier.hexColor}10, inset 0 0 60px ${nextTier.hexColor}06`,
     }"
   >
+    <!-- Gradient background -->
+    <div
+      class="absolute inset-0 pointer-events-none"
+      :style="{
+        background: `radial-gradient(ellipse 120% 80% at 0% 0%, ${nextTier.hexColor}18 0%, transparent 60%), radial-gradient(ellipse 80% 100% at 100% 100%, ${nextTier.hexColor}0A 0%, transparent 50%), linear-gradient(180deg, color-mix(in srgb, var(--color-dark2) 92%, transparent) 0%, color-mix(in srgb, var(--color-dark1) 95%, transparent) 100%)`,
+      }"
+    />
+
     <!-- Header -->
-    <div class="px-5 pt-5 pb-4 flex items-center gap-3">
+    <div class="relative px-6 pt-6 pb-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div
+          class="w-10 h-10 rounded-xl flex items-center justify-center text-lg"
+          :style="{
+            background: `linear-gradient(135deg, ${nextTier.hexColor}30, ${nextTier.hexColor}10)`,
+            border: `1px solid ${nextTier.hexColor}30`,
+            boxShadow: `0 0 16px ${nextTier.hexColor}20`,
+          }"
+        >
+          🔓
+        </div>
+        <div>
+          <h4 class="text-base font-bold text-lavender">
+            Unlock with <span :style="{ color: nextTier.hexColor }">{{ nextTier.name }}</span>
+          </h4>
+          <p class="text-xs text-purple-gray/70">
+            Here's what you're missing out on
+          </p>
+        </div>
+      </div>
+      <!-- Tier glow accent -->
       <div
-        class="w-8 h-8 rounded-lg flex items-center justify-center text-sm"
+        class="w-2 h-2 rounded-full animate-pulse"
         :style="{
-          backgroundColor: `${nextTier.hexColor}20`,
+          backgroundColor: nextTier.hexColor,
+          boxShadow: `0 0 12px ${nextTier.hexColor}80, 0 0 4px ${nextTier.hexColor}`,
         }"
-      >
-        🔒
-      </div>
-      <div>
-        <h4 class="text-sm font-semibold text-lavender">
-          Unlock with <span :style="{ color: nextTier.hexColor }">{{ nextTier.name }}</span>
-        </h4>
-        <p class="text-xs text-purple-gray">
-          Here's what you're missing out on
-        </p>
-      </div>
+      />
     </div>
 
     <!-- Benefits list -->
-    <div class="px-5 pb-5 space-y-2.5">
+    <div class="relative px-6 pb-6 space-y-2">
       <div
         v-for="benefit in benefits"
         :key="benefit.label"
-        class="flex items-center gap-3 p-3 rounded-xl bg-[color-mix(in_srgb,var(--color-dark2)_80%,transparent)] border border-[color-mix(in_srgb,var(--color-purple-gray)_10%,transparent)]"
+        class="group flex items-center gap-4 p-3.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5"
+        :style="{
+          background: `linear-gradient(135deg, ${nextTier.hexColor}08, transparent 60%)`,
+          border: `1px solid ${nextTier.hexColor}15`,
+        }"
       >
-        <!-- Icon -->
-        <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-dark3/50 flex items-center justify-center text-sm">
+        <!-- Icon with tier-colored ring -->
+        <div
+          class="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-base transition-transform duration-200 group-hover:scale-110"
+          :style="{
+            backgroundColor: `${nextTier.hexColor}12`,
+            border: `1px solid ${nextTier.hexColor}20`,
+          }"
+        >
           {{ typeIcons[benefit.type] || '⭐' }}
         </div>
 
         <!-- Label + improvement -->
         <div class="flex-1 min-w-0">
-          <div class="text-xs font-medium text-lavender">
+          <div class="text-sm font-semibold text-lavender">
             {{ benefit.label }}
           </div>
-          <div class="text-[11px] text-purple-gray mt-0.5">
+          <div class="text-xs text-purple-gray/70 mt-0.5">
             {{ benefit.improvement }}
           </div>
         </div>
 
         <!-- Current → Next comparison -->
-        <div class="flex-shrink-0 flex items-center gap-1.5 text-right">
-          <span class="text-xs text-purple-gray/60 line-through">
+        <div class="flex-shrink-0 flex items-center gap-2">
+          <span class="text-xs text-purple-gray/50 line-through">
             {{ benefit.currentValue }}
           </span>
           <svg
-            class="w-3 h-3 text-purple-gray/40"
-            viewBox="0 0 12 12"
+            class="w-4 h-4"
+            :style="{ color: `${nextTier.hexColor}60` }"
+            viewBox="0 0 16 16"
             fill="none"
           >
             <path
-              d="M2 6h8M7 3l3 3-3 3"
+              d="M3 8h10M9 4l4 4-4 4"
               stroke="currentColor"
               stroke-width="1.5"
               stroke-linecap="round"
@@ -84,7 +116,7 @@ const typeIcons: Record<string, string> = {
             />
           </svg>
           <span
-            class="text-xs font-semibold"
+            class="text-sm font-bold"
             :style="{ color: nextTier.hexColor }"
           >
             {{ benefit.nextValue }}
