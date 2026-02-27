@@ -15,7 +15,6 @@ import UpgradeNudge from '@/components/lingo-score/UpgradeNudge.vue'
 import HowItWorksCard from '@/components/ui/HowItWorksCard.vue'
 import type { HowItWorksSection } from '@/components/ui/HowItWorksCard.vue'
 import NewTierCards from '@/components/new-home/NewTierCards.vue'
-import { TIER_DEFINITIONS } from '@/const/tiers'
 import mixpanel from 'mixpanel-browser'
 import { computed, onMounted } from 'vue'
 import { useGetMe } from '@/composables/get-me'
@@ -149,91 +148,6 @@ onMounted(() => {
           <span class="text-sm text-purple-gray/70">
             Earn LINGO rewards just by staking
           </span>
-        </div>
-      </div>
-
-      <!-- What You Earn Per Tier -->
-      <div class="container max-w-[1320px] mb-14">
-        <h2 class="text-3xl md:text-4xl font-medium text-lavender text-center mb-3">
-          What You Earn Per Tier
-        </h2>
-        <p class="text-purple-gray/60 text-center text-sm mb-10 max-w-xl mx-auto">
-          Higher tiers unlock more spins, Power Miles bonuses, and expiry shields
-        </p>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          <div
-            v-for="tier in TIER_DEFINITIONS"
-            :key="tier.id"
-            class="rounded-xl p-5 text-center transition-all duration-200 hover:-translate-y-0.5"
-            :style="{
-              background: `linear-gradient(180deg, ${tier.hexColor}08 0%, transparent 60%), linear-gradient(180deg, color-mix(in srgb, var(--color-dark2) 92%, transparent) 0%, color-mix(in srgb, var(--color-dark1) 95%, transparent) 100%)`,
-              border: `1px solid ${tier.hexColor}25`,
-            }"
-          >
-            <!-- Tier name -->
-            <h3
-              class="text-lg font-semibold mb-3"
-              :style="{ color: tier.hexColor }"
-            >
-              {{ tier.name }}
-            </h3>
-
-            <!-- Stats -->
-            <div class="space-y-2.5">
-              <!-- Spins -->
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs text-purple-gray/60">Spins/wk</span>
-                <span
-                  class="text-sm font-bold"
-                  :style="{ color: tier.hexColor }"
-                >
-                  {{ tier.spinsPerWeek }}
-                </span>
-              </div>
-
-              <!-- PM Bonus -->
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs text-purple-gray/60">PM Bonus</span>
-                <span
-                  class="text-sm font-bold"
-                  :style="{ color: tier.pmBonus !== '-' ? tier.hexColor : 'var(--color-purple-gray)' }"
-                >
-                  {{ tier.pmBonus !== '-' ? tier.pmBonus : '—' }}
-                </span>
-              </div>
-
-              <!-- Shield -->
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs text-purple-gray/60">Shield</span>
-                <span
-                  class="text-sm font-bold"
-                  :style="{ color: tier.expiryShield !== '-' ? tier.hexColor : 'var(--color-purple-gray)' }"
-                >
-                  {{ tier.expiryShield !== '-' ? tier.expiryShield : '—' }}
-                </span>
-              </div>
-
-              <!-- Divider -->
-              <div
-                class="h-px my-1"
-                :style="{ backgroundColor: `${tier.hexColor}15` }"
-              />
-
-              <!-- Stake requirement -->
-              <div class="text-xs text-purple-gray/50">
-                <template v-if="tier.stakeMinUsd > 0">
-                  Stake ${{ tier.stakeMinUsd }}+
-                  <template v-if="tier.lockMonthsMin > 0">
-                    · {{ tier.lockMonthsMin }}mo lock
-                  </template>
-                </template>
-                <template v-else>
-                  No stake needed
-                </template>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
 

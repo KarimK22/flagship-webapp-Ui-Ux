@@ -90,22 +90,22 @@ function getStyle(color: string) {
 </script>
 
 <template>
-  <section class="px-6 md:px-16 lg:px-24 py-20">
-    <div class="max-w-6xl mx-auto">
+  <section class="px-6 md:px-10 lg:px-16 py-20">
+    <div class="max-w-7xl mx-auto">
       <!-- Header -->
       <h2 class="text-3xl md:text-4xl font-medium text-lavender text-center mb-4">
-        LINGO Score Tiers
+        What You Earn Per Tier
       </h2>
       <p class="text-lavender/70 text-center text-lg mb-14 max-w-2xl mx-auto">
-        Your tier is based on your LINGO Score, stake amount, and lock duration
+        Higher tiers unlock more spins, Power Miles bonuses, and expiry shields
       </p>
 
       <!-- Tier cards -->
-      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 md:gap-4">
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 md:gap-5">
         <div
           v-for="tier in TIER_DEFINITIONS"
           :key="tier.id"
-          class="relative border bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_srgb,var(--color-purple-gray)_35%,transparent)_0%,color-mix(in_srgb,var(--color-dark2)_90%,transparent)_55%,color-mix(in_srgb,var(--color-dark1)_90%,transparent)_100%)] shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-purple-gray)_15%,transparent)] rounded-2xl p-4 md:p-5 text-center overflow-hidden transition-[border-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5"
+          class="relative border bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_srgb,var(--color-purple-gray)_35%,transparent)_0%,color-mix(in_srgb,var(--color-dark2)_90%,transparent)_55%,color-mix(in_srgb,var(--color-dark1)_90%,transparent)_100%)] shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-purple-gray)_15%,transparent)] rounded-2xl p-5 md:p-6 text-center overflow-hidden transition-[border-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5"
           :class="[
             getStyle(tier.color).hoverClass,
             isCurrentTier(tier)
@@ -120,7 +120,7 @@ function getStyle(color: string) {
             class="absolute top-2 right-2 z-10"
           >
             <span
-              class="text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full"
+              class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full"
               :style="{
                 backgroundColor: `${tier.hexColor}20`,
                 color: tier.hexColor,
@@ -139,11 +139,11 @@ function getStyle(color: string) {
 
           <!-- Score range badge -->
           <div
-            class="relative inline-flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-2xl mb-3"
+            class="relative inline-flex items-center justify-center w-16 h-16 md:w-18 md:h-18 rounded-2xl mb-4"
             :class="getStyle(tier.color).badgeBgClass"
           >
             <span
-              class="text-xs md:text-sm font-bold leading-tight text-center"
+              class="text-sm md:text-base font-bold leading-tight text-center"
               :class="getStyle(tier.color).textClass"
             >
               {{ tier.scoreMin }}{{ tier.scoreMax === Infinity ? '+' : `–${tier.scoreMax}` }}
@@ -152,7 +152,7 @@ function getStyle(color: string) {
 
           <!-- Tier name -->
           <h3
-            class="text-base md:text-lg font-medium mb-1"
+            class="text-lg md:text-xl font-semibold mb-1"
             :class="getStyle(tier.color).textClass"
           >
             {{ tier.name }}
@@ -160,7 +160,7 @@ function getStyle(color: string) {
 
           <!-- Requirements -->
           <div class="space-y-0.5 mb-3">
-            <p class="text-xs text-purple-gray">
+            <p class="text-sm text-purple-gray">
               <template v-if="tier.stakeMinUsd > 0">
                 Stake ${{ tier.stakeMinUsd }}+
               </template>
@@ -170,14 +170,14 @@ function getStyle(color: string) {
             </p>
             <p
               v-if="tier.lockMonthsMin > 0"
-              class="text-xs text-purple-gray"
+              class="text-sm text-purple-gray"
             >
               {{ tier.lockMonthsMin }}mo lock required
             </p>
           </div>
 
           <!-- Social proof: member count -->
-          <p class="text-xs text-purple-gray/60 mb-1">
+          <p class="text-sm text-purple-gray/60 mb-1">
             <template v-if="isAuthenticated">
               Join {{ getMemberCount(tier) }} stakers
             </template>
@@ -187,14 +187,14 @@ function getStyle(color: string) {
           </p>
 
           <!-- Identity tagline -->
-          <p class="text-[10px] text-purple-gray/40 italic mb-3">
+          <p class="text-xs text-purple-gray/40 italic mb-3">
             {{ tier.identity }}
           </p>
 
           <!-- Headline stats -->
-          <div class="flex flex-wrap justify-center gap-1.5">
+          <div class="flex flex-wrap justify-center gap-2">
             <span
-              class="text-[10px] font-semibold px-2 py-0.5 rounded-full"
+              class="text-xs font-semibold px-2.5 py-1 rounded-full"
               :style="{
                 backgroundColor: `${tier.hexColor}12`,
                 color: tier.hexColor,
@@ -205,7 +205,7 @@ function getStyle(color: string) {
             </span>
             <span
               v-if="tier.pmBonus !== '-'"
-              class="text-[10px] font-semibold px-2 py-0.5 rounded-full"
+              class="text-xs font-semibold px-2.5 py-1 rounded-full"
               :style="{
                 backgroundColor: `${tier.hexColor}12`,
                 color: tier.hexColor,
@@ -216,7 +216,7 @@ function getStyle(color: string) {
             </span>
             <span
               v-if="tier.expiryShield !== '-'"
-              class="text-[10px] font-semibold px-2 py-0.5 rounded-full"
+              class="text-xs font-semibold px-2.5 py-1 rounded-full"
               :style="{
                 backgroundColor: `${tier.hexColor}12`,
                 color: tier.hexColor,
@@ -233,16 +233,16 @@ function getStyle(color: string) {
             class="mt-3 pt-3 border-t border-[color-mix(in_srgb,var(--color-purple-gray)_15%,transparent)]"
           >
             <p
-              class="text-[10px] font-semibold mb-1"
+              class="text-xs font-semibold mb-1"
               :style="{ color: tier.hexColor }"
             >
               {{ pointsToNextTier.toLocaleString() }} pts away
             </p>
-            <div class="flex flex-wrap gap-1">
+            <div class="flex flex-wrap gap-1.5">
               <span
                 v-for="gain in nextTierGains"
                 :key="gain"
-                class="text-[9px] px-1.5 py-0.5 rounded-full"
+                class="text-[10px] px-2 py-0.5 rounded-full"
                 :style="{
                   backgroundColor: `${tier.hexColor}12`,
                   color: tier.hexColor,
