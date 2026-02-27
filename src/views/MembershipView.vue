@@ -3,6 +3,7 @@ import BenefitsTable from '@/components/membership/BenefitsTable.vue'
 import PageHero from '@/components/membership/PageHero.vue'
 import GlowButton from '@/components/ui/button/GlowButton.vue'
 import LingoScoreDashboard from '@/components/lingo-score/LingoScoreDashboard.vue'
+import TierProgressionCard from '@/components/lingo-score/TierProgressionCard.vue'
 import NewTierCards from '@/components/new-home/NewTierCards.vue'
 import { useGetMe } from '@/composables/get-me'
 import { useDemoMode } from '@/composables/use-demo-mode'
@@ -63,6 +64,14 @@ const membershipExplainers = computed<HowItWorksSection[]>(() => [
     <!-- LINGO Score Dashboard -->
     <div class="container max-w-[1320px] mb-12">
       <LingoScoreDashboard v-if="isConnected || isDemoMode" />
+    </div>
+
+    <!-- How to Level Up + What You're Missing (journey bar hidden — it's in LingoScoreDashboard) -->
+    <div
+      v-if="isConnected || isDemoMode"
+      class="container max-w-[1320px] mb-12"
+    >
+      <TierProgressionCard hide-journey />
     </div>
 
     <!-- Discord CTA -->

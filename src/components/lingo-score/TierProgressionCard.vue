@@ -11,6 +11,7 @@ import { useI18n } from 'vue-i18n'
 
 defineProps<{
   compact?: boolean
+  hideJourney?: boolean
 }>()
 
 const router = useRouter()
@@ -189,8 +190,11 @@ function goToStaking() {
     v-else
     class="space-y-6"
   >
-    <!-- ─── SECTION 1: Your Journey ─── -->
-    <div class="border border-[color-mix(in_srgb,var(--color-purple-gray)_25%,transparent)] bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_srgb,var(--color-purple-gray)_20%,transparent)_0%,color-mix(in_srgb,var(--color-dark2)_90%,transparent)_55%,color-mix(in_srgb,var(--color-dark1)_90%,transparent)_100%)] shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-purple-gray)_10%,transparent)] rounded-2xl p-6 md:p-8">
+    <!-- ─── SECTION 1: Your Journey (hidden when journey bar is in LingoScoreDashboard) ─── -->
+    <div
+      v-if="!hideJourney"
+      class="border border-[color-mix(in_srgb,var(--color-purple-gray)_25%,transparent)] bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_srgb,var(--color-purple-gray)_20%,transparent)_0%,color-mix(in_srgb,var(--color-dark2)_90%,transparent)_55%,color-mix(in_srgb,var(--color-dark1)_90%,transparent)_100%)] shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-purple-gray)_10%,transparent)] rounded-2xl p-6 md:p-8"
+    >
       <!-- Header -->
       <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
         <div>
