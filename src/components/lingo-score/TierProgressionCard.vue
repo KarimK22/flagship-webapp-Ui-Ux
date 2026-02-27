@@ -2,7 +2,6 @@
 import { useTierProgression } from '@/composables/use-tier-progression'
 import { TIER_DEFINITIONS } from '@/const/tiers'
 import TierBadge from './TierBadge.vue'
-import UpgradeActionItem from './UpgradeActionItem.vue'
 import MissingBenefitsCard from './MissingBenefitsCard.vue'
 import GlowButton from '@/components/ui/button/GlowButton.vue'
 import { EButtonColor } from '@/types/shared/button'
@@ -410,13 +409,78 @@ function goToStaking() {
         </div>
       </div>
 
-      <!-- Action items -->
-      <div class="space-y-3">
-        <UpgradeActionItem
+      <!-- Track sections (grid) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div
           v-for="action in upgradeActions"
           :key="action.trackId"
-          :action="action"
-        />
+          class="relative rounded-xl p-5 border transition-all duration-200 hover:-translate-y-0.5"
+          :style="{
+            border: `1px solid ${action.trackColor}20`,
+            background: `linear-gradient(135deg, ${action.trackColor}06 0%, transparent 60%), color-mix(in srgb, var(--color-dark2) 60%, transparent)`,
+          }"
+        >
+          <!-- Track header -->
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2.5">
+              <div
+                class="w-9 h-9 rounded-lg flex items-center justify-center text-base"
+                :style="{
+                  backgroundColor: `${action.trackColor}15`,
+                }"
+              >
+                {{ action.icon }}
+              </div>
+              <div>
+                <span
+                  class="text-sm font-bold uppercase tracking-wider"
+                  :style="{ color: action.trackColor }"
+                >
+                  {{ action.trackName }}
+                </span>
+                <span
+                  v-if="action.priority === 'high'"
+                  class="ml-2 text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-[#FF7847]/15 text-[#FF7847]"
+                >
+                  Required
+                </span>
+              </div>
+            </div>
+            <div class="text-right">
+              <span
+                class="text-lg font-bold tabular-nums"
+                :style="{ color: action.trackColor }"
+              >
+                +{{ action.estimatedPoints }}
+              </span>
+              <span class="text-[10px] text-purple-gray/50 ml-0.5">pts</span>
+            </div>
+          </div>
+
+          <!-- Action & detail -->
+          <h4 class="text-sm font-medium text-lavender mb-0.5 leading-snug">
+            {{ action.action }}
+          </h4>
+          <p class="text-xs text-purple-gray leading-relaxed mb-3">
+            {{ action.detail }}
+          </p>
+
+          <!-- Progress bar -->
+          <div class="flex items-center gap-3">
+            <div class="flex-1 h-1.5 rounded-full bg-dark3 overflow-hidden">
+              <div
+                class="h-full rounded-full transition-all duration-700 ease-out"
+                :style="{
+                  width: `${Math.min(100, action.percentage)}%`,
+                  backgroundColor: action.trackColor,
+                }"
+              />
+            </div>
+            <span class="text-[10px] text-purple-gray/60 flex-shrink-0 tabular-nums">
+              {{ action.currentPoints.toLocaleString() }}/{{ action.maxPoints.toLocaleString() }}
+            </span>
+          </div>
+        </div>
       </div>
 
       <!-- CTA -->
