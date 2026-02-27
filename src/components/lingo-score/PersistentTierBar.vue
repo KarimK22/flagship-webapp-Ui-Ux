@@ -50,8 +50,8 @@ const benefitTeaser = computed(() => {
     enter-active-class="transition-all duration-300 ease-out"
     leave-active-class="transition-all duration-200 ease-in"
     enter-from-class="opacity-0 -translate-y-1 max-h-0"
-    enter-to-class="opacity-100 translate-y-0 max-h-16"
-    leave-from-class="opacity-100 translate-y-0 max-h-16"
+    enter-to-class="opacity-100 translate-y-0 max-h-20"
+    leave-from-class="opacity-100 translate-y-0 max-h-20"
     leave-to-class="opacity-0 -translate-y-1 max-h-0"
   >
     <div
@@ -61,7 +61,7 @@ const benefitTeaser = computed(() => {
       <!-- ═══ AUTHENTICATED STATE ═══ -->
       <div
         v-if="isLoggedIn && nextTier"
-        class="w-full max-w-full lg:max-w-screen-lg xl:max-w-screen-2xl mx-auto px-4 lg:px-8 py-1.5"
+        class="w-full max-w-full lg:max-w-screen-lg xl:max-w-screen-2xl mx-auto px-4 lg:px-8 pt-1.5 pb-5"
       >
         <!-- Top row: Score + Points to next + Benefit teaser -->
         <div class="flex items-center justify-between mb-1.5">
@@ -107,7 +107,7 @@ const benefitTeaser = computed(() => {
         <!-- Bottom row: Full journey progress bar with tier markers -->
         <div class="relative">
           <!-- Progress track -->
-          <div class="h-1.5 rounded-full bg-dark3 overflow-hidden">
+          <div class="h-2 rounded-full bg-dark3 overflow-hidden">
             <div
               class="h-full rounded-full transition-all duration-700 ease-out"
               :style="{
@@ -118,7 +118,7 @@ const benefitTeaser = computed(() => {
           </div>
 
           <!-- Tier milestone markers -->
-          <div class="absolute inset-x-0 top-0 h-1.5 flex items-center pointer-events-none">
+          <div class="absolute inset-x-0 top-0 h-2 flex items-center pointer-events-none">
             <div
               v-for="(tier, idx) in TIER_DEFINITIONS"
               :key="tier.id"
@@ -130,20 +130,20 @@ const benefitTeaser = computed(() => {
             >
               <!-- Dot -->
               <div
-                class="w-2 h-2 rounded-full border transition-all duration-500 -mt-[1px]"
+                class="w-3 h-3 rounded-full border-2 transition-all duration-500 -mt-[2px]"
                 :style="{
                   backgroundColor: idx <= progressionSummary.currentTierIndex ? tier.hexColor : 'var(--color-dark2)',
-                  borderColor: idx <= progressionSummary.currentTierIndex ? tier.hexColor : 'var(--color-purple-gray)',
-                  boxShadow: idx === progressionSummary.currentTierIndex ? `0 0 6px ${tier.hexColor}80` : 'none',
+                  borderColor: idx <= progressionSummary.currentTierIndex ? tier.hexColor : `${tier.hexColor}40`,
+                  boxShadow: idx === progressionSummary.currentTierIndex ? `0 0 8px ${tier.hexColor}90` : 'none',
                 }"
               />
               <!-- Label -->
               <span
-                class="text-[9px] mt-1 whitespace-nowrap hidden md:block"
-                :class="idx === progressionSummary.currentTierIndex ? 'font-bold' : 'font-normal'"
+                class="text-[11px] mt-1.5 whitespace-nowrap hidden md:block"
+                :class="idx === progressionSummary.currentTierIndex ? 'font-bold' : 'font-semibold'"
                 :style="{
-                  color: idx <= progressionSummary.currentTierIndex ? tier.hexColor : 'var(--color-purple-gray)',
-                  opacity: idx <= progressionSummary.currentTierIndex ? 1 : 0.5,
+                  color: idx <= progressionSummary.currentTierIndex ? tier.hexColor : `${tier.hexColor}80`,
+                  textShadow: idx === progressionSummary.currentTierIndex ? `0 0 10px ${tier.hexColor}60` : 'none',
                 }"
               >
                 {{ tier.name }}
@@ -156,7 +156,7 @@ const benefitTeaser = computed(() => {
       <!-- ═══ LOGGED-OUT TEASER ═══ -->
       <div
         v-else-if="!isLoggedIn"
-        class="w-full max-w-full lg:max-w-screen-lg xl:max-w-screen-2xl mx-auto px-4 lg:px-8 py-1.5 cursor-pointer group"
+        class="w-full max-w-full lg:max-w-screen-lg xl:max-w-screen-2xl mx-auto px-4 lg:px-8 pt-1.5 pb-5 cursor-pointer group"
         @click="router.push('/membership')"
       >
         <!-- Top row -->
@@ -171,10 +171,10 @@ const benefitTeaser = computed(() => {
 
         <!-- Static journey bar with tier markers -->
         <div class="relative">
-          <div class="h-1.5 rounded-full bg-dark3" />
+          <div class="h-2 rounded-full bg-dark3" />
 
           <!-- Tier milestone markers (static, all dimmed) -->
-          <div class="absolute inset-x-0 top-0 h-1.5 flex items-center pointer-events-none">
+          <div class="absolute inset-x-0 top-0 h-2 flex items-center pointer-events-none">
             <div
               v-for="(tier, idx) in TIER_DEFINITIONS"
               :key="tier.id"
@@ -185,15 +185,15 @@ const benefitTeaser = computed(() => {
               }"
             >
               <div
-                class="w-2 h-2 rounded-full border -mt-[1px]"
+                class="w-3 h-3 rounded-full border-2 -mt-[2px]"
                 :style="{
                   backgroundColor: 'var(--color-dark2)',
-                  borderColor: `${tier.hexColor}40`,
+                  borderColor: `${tier.hexColor}50`,
                 }"
               />
               <span
-                class="text-[9px] mt-1 whitespace-nowrap hidden md:block"
-                :style="{ color: `${tier.hexColor}60` }"
+                class="text-[11px] font-semibold mt-1.5 whitespace-nowrap hidden md:block"
+                :style="{ color: `${tier.hexColor}70` }"
               >
                 {{ tier.name }}
               </span>
